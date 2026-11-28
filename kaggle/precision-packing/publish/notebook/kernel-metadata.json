@@ -1,0 +1,19 @@
+{
+ "id": "deepanjalshukla95/fewer-better-passages-beat-more-context",
+ "title": "Fewer, better passages beat more context",
+ "code_file": "precision-packing.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": false,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "deepanjalshukla95/lme-precision-packing-results"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "keywords": [
+  "nlp",
+  "retrieval"
+ ]
+}
