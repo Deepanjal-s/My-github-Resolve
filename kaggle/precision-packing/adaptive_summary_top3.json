@@ -1,0 +1,158 @@
+{
+ "cut4 recent=0|8000": {
+  "acc": 61.4,
+  "n": 479,
+  "acc_if_all_evidence": 84.4,
+  "acc_if_missing_evidence": 22.5,
+  "recall_all": 62.8,
+  "by_kind": {
+   "knowledge-update": [
+    79.2,
+    72
+   ],
+   "multi-session": [
+    34.4,
+    125
+   ],
+   "single-session-assistant": [
+    91.1,
+    56
+   ],
+   "single-session-preference": [
+    66.7,
+    30
+   ],
+   "single-session-user": [
+    92.2,
+    64
+   ],
+   "temporal-reasoning": [
+    48.5,
+    132
+   ]
+  }
+ },
+ "cut6 recent=0|8000": {
+  "acc": 68.3,
+  "n": 479,
+  "acc_if_all_evidence": 81.7,
+  "acc_if_missing_evidence": 27.1,
+  "recall_all": 75.4,
+  "by_kind": {
+   "knowledge-update": [
+    88.9,
+    72
+   ],
+   "multi-session": [
+    47.2,
+    125
+   ],
+   "single-session-assistant": [
+    98.2,
+    56
+   ],
+   "single-session-preference": [
+    66.7,
+    30
+   ],
+   "single-session-user": [
+    95.3,
+    64
+   ],
+   "temporal-reasoning": [
+    51.5,
+    132
+   ]
+  }
+ },
+ "top3 recent=0|8000": {
+  "acc": 62.4,
+  "n": 479,
+  "acc_if_all_evidence": 80.4,
+  "acc_if_missing_evidence": 25.9,
+  "recall_all": 67.0,
+  "by_kind": {
+   "knowledge-update": [
+    81.9,
+    72
+   ],
+   "multi-session": [
+    37.6,
+    125
+   ],
+   "single-session-assistant": [
+    89.3,
+    56
+   ],
+   "single-session-preference": [
+    63.3,
+    30
+   ],
+   "single-session-user": [
+    93.8,
+    64
+   ],
+   "temporal-reasoning": [
+    48.5,
+    132
+   ]
+  }
+ },
+ "top5 recent=0|8000": {
+  "acc": 66.2,
+  "n": 479,
+  "acc_if_all_evidence": 78.1,
+  "acc_if_missing_evidence": 25.7,
+  "recall_all": 77.2,
+  "by_kind": {
+   "knowledge-update": [
+    86.1,
+    72
+   ],
+   "multi-session": [
+    44.0,
+    125
+   ],
+   "single-session-assistant": [
+    94.6,
+    56
+   ],
+   "single-session-preference": [
+    73.3,
+    30
+   ],
+   "single-session-user": [
+    93.8,
+    64
+   ],
+   "temporal-reasoning": [
+    49.2,
+    132
+   ]
+  }
+ },
+ "paired|cut4 recent=0|8000": {
+  "fixed": 27,
+  "broken": 32,
+  "p": 0.6029232012571503,
+  "multi_fixed": 10,
+  "multi_broken": 14,
+  "same_context": 136
+ },
+ "paired|cut6 recent=0|8000": {
+  "fixed": 49,
+  "broken": 21,
+  "p": 0.0010932449729686132,
+  "multi_fixed": 19,
+  "multi_broken": 7,
+  "same_context": 140
+ },
+ "paired|top5 recent=0|8000": {
+  "fixed": 39,
+  "broken": 21,
+  "p": 0.027340133868077935,
+  "multi_fixed": 14,
+  "multi_broken": 6,
+  "same_context": 35
+ }
+}
