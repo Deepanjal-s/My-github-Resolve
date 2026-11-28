@@ -14,6 +14,9 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output_dir", type=Path)
+parser.add_argument("--base", default="control recent=0.5", help="comparator arm (Codex C3: adaptive kernel has no control)")
+parser.add_argument("--base-budget", type=int, default=4000)
+parser.add_argument("--summary", default="precision_packing_summary.json")
 parser.add_argument("--workers", type=int, help="worker count for legacy outputs (default: 2)")
 args = parser.parse_args()
 d = args.output_dir
@@ -49,7 +52,7 @@ for r in ctx:
         missing_answers.add(r["qid"])
     by[(r["adapter"], r["budget"])][r["qid"]] = r
 
-base, base_b = "control recent=0.5", 4000
+base, base_b = args.base, args.base_budget
 qids = {r["qid"] for r in ctx}
 errors = []
 if missing_answers:
@@ -98,4 +101,4 @@ for (ad, b), q in sorted(by.items()):
                               "multi_fixed": multi(fx), "multi_broken": multi(br), "same_context": same_ctx}
     print(f"{ad} {b}: fixed {len(fx)} / broken {len(br)} {p_display} "
           f"(multi {multi(fx)}/{multi(br)}; identical context on {same_ctx})")
-(Path(__file__).parent / "precision_packing_summary.json").write_text(json.dumps(out, indent=1))
+(Path(__file__).parent / args.summary).write_text(json.dumps(out, indent=1))

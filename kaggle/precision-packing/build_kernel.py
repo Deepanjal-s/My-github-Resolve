@@ -46,6 +46,26 @@ if "--adaptive" in sys.argv:  # variable k: keep hits scoring within d of the be
     KID, NB = "lme-precision-packing-adaptive", "precision-packing-adaptive"
 
 
+DISTRACT = "--distractor" in sys.argv
+if DISTRACT:  # is it the SIMILARITY of the extra hits that hurts, or just more text? Same evidence in every arm:
+    # top5 + 20 near-miss hits (ranks 6+) vs top5 + 20 random haystack messages. Fillers never come from a
+    # session that holds evidence (so neither filler nor its reply partner adds evidence) and avoid the top 30.
+    import random
+    ARMS = [("top5 recent=0", 5, 0.0, 8000), ("top5+near20 recent=0", "near", 0.0, 8000),
+            ("top5+rand20 recent=0", "rand", 0.0, 8000)]
+    KID, NB = "lme-precision-distractor", "precision-distractor"
+    sess = lambda i: i.rsplit(":", 1)[0]
+    cbyid = {c.id: c for c in convs}
+    custom = {"near": {}, "rand": {}}
+    for cid, ids in rank.items():
+        ev = {sess(e) for e in cbyid[cid].evidence_ids}
+        top5 = ids[:5]
+        near = [i for i in ids[5:] if sess(i) not in ev][:20]
+        pool = sorted(m.id for m in cbyid[cid].messages if sess(m.id) not in ev and m.id not in set(ids[:N]))
+        rand = random.Random(cid).sample(pool, min(len(near), len(pool)))
+        custom["near"][cid], custom["rand"][cid] = top5 + near, top5 + rand
+
+
 def keep(c, k):
     if k is None:
         return len(rank[c])
@@ -58,7 +78,10 @@ def keep(c, k):
 rows = []
 for name, k, share, budget in ARMS:
     rp = HERE / "ranking.json"
-    rp.write_text(json.dumps({c: ids[:keep(c, k)] for c, ids in rank.items()}))
+    if isinstance(k, str):
+        rp.write_text(json.dumps(custom[k]))
+    else:
+        rp.write_text(json.dumps({c: ids[:keep(c, k)] for c, ids in rank.items()}))
     a = RankedFromFile(str(rp), convs, name=name, recent_share=share, pair=True)
     rp.unlink()
     for c in convs:
@@ -69,10 +92,12 @@ for name, k, share, budget in ARMS:
         rows.append({"qid": c.id, "kind": c.kind, "adapter": name, "budget": budget, "ids": ids,
                      "recalled": bool(c.evidence_ids & kept),
                      "recalled_all": all(g & kept for g in c.evidence_groups)})
+TOK = {m.id: m.tokens for c in convs for m in c.messages}
 for name, *_ in ARMS:
     rs = [r for r in rows if r["adapter"] == name]
     print(f"{name:22s} recall_all {100 * sum(r['recalled_all'] for r in rs) / len(rs):5.1f}  "
-          f"mean msgs {sum(len(r['ids']) for r in rs) / len(rs):5.1f}")
+          f"mean msgs {sum(len(r['ids']) for r in rs) / len(rs):5.1f}  "
+          f"mean tokens {sum(TOK[i] for r in rs for i in r['ids']) / len(rs):6.0f}")
 print("distinct (question, context) pairs:", len({(r["qid"], tuple(sorted(r["ids"]))) for r in rows}))
 
 # reuse the reader/judge worker verbatim
@@ -106,7 +131,8 @@ nb.cells = [
 ]
 nb["metadata"] = {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
                   "language_info": {"name": "python"}}
-d = HERE / {"precision-packing": "kernel", "precision-packing-matched": "kernel-matched"}.get(NB, "kernel-adaptive"); d.mkdir(exist_ok=True)
+d = HERE / {"precision-packing": "kernel", "precision-packing-matched": "kernel-matched",
+            "precision-distractor": "kernel-distractor"}.get(NB, "kernel-adaptive"); d.mkdir(exist_ok=True)
 nbf.write(nb, d / f"{NB}.ipynb")
 (d / "kernel-metadata.json").write_text(json.dumps({
     "id": f"deepanjalshukla95/{KID}", "title": KID.replace("-", " "),
