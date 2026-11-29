@@ -1,3 +1,4 @@
 # embeds the private leanmem source: never commit
 kernel/
 out/
+kernel-accuracy/
