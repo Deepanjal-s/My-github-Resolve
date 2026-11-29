@@ -131,7 +131,7 @@ drop as the budget grows."""),
 - **Distractors still cost the reader**: accuracy given all evidence still falls from 4k to 8k. The re-ranker
   wins by fitting the evidence into fewer tokens.
 
-**Caveats.** One reader and judge (Qwen3-4B). I hand-graded 50 random judge verdicts and agreed on ~95%; the
+**Caveats.** One reader and judge (Qwen3-4B). An AI assistant (not a person) re-graded 50 random judge verdicts and agreed on ~95%; the
 judge can be fooled by junk strings, so accuracy carries roughly ±2-3 points of judge noise (paired
 comparisons less, since both arms share it). A larger reader in 16-bit is the open test.
 
