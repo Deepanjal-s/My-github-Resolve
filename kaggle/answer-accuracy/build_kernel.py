@@ -6,6 +6,8 @@ LongMemEval-style yes/no judge prompts. Identical contexts share one answer.
     python build_kernel.py   then   kaggle kernels push -p kernel
 
 Outputs: /kaggle/working/contexts.jsonl (qid, adapter, budget, ids), answers_{0,1}.jsonl (one per T4).
+New answer rows include generated_tokens (including EOS, excluding padding) and stop_reason.
+Pass --max-answer-tokens to worker.py to override the default of 120.
 The judge is a 4B model, not GPT-4o: absolute accuracy is rough, but both retrievers share the same reader
 and judge, so the paired difference is what this measures.
 """
@@ -74,11 +76,19 @@ with open("/kaggle/working/contexts.jsonl", "w") as f:
 
 WORKER = r'''
 import json, sys, time
+from argparse import ArgumentParser
 from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
-WORKER, WORKERS = int(sys.argv[1]), int(sys.argv[2])
+parser = ArgumentParser()
+parser.add_argument("worker", type=int)
+parser.add_argument("workers", type=int)
+parser.add_argument("--max-answer-tokens", type=int, default=120)
+args = parser.parse_args(sys.argv[1:])
+if args.max_answer_tokens < 1:
+    parser.error("--max-answer-tokens must be positive")
+WORKER, WORKERS = args.worker, args.workers
 MODEL = "%(model)s"
 TOKEN_BUDGET = 12_000
 data = {q["question_id"]: q for q in json.loads(Path("/kaggle/working/lme.json").read_text())}
@@ -136,7 +146,12 @@ model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.float16, d
 def chat(t):
     return tok.apply_chat_template([{"role": "user", "content": t}], tokenize=False, add_generation_prompt=True)
 
+def generation_eos_ids():
+    eos = model.generation_config.eos_token_id
+    return set(eos if isinstance(eos, (list, tuple)) else [eos])
+
 def generate(texts, max_new):
+    eos_ids = generation_eos_ids()
     lens = [len(tok(t).input_ids) for t in texts]
     order = sorted(range(len(texts)), key=lambda i: lens[i])
     outs, i, t0 = [None] * len(texts), 0, time.time()
@@ -148,18 +163,20 @@ def generate(texts, max_new):
         enc = tok([texts[k] for k in idx], return_tensors="pt", padding=True).to("cuda:0")
         with torch.no_grad():
             gen = model.generate(**enc, max_new_tokens=max_new, do_sample=False)
-        for k, g in zip(idx, gen[:, enc.input_ids.shape[1]:]):
-            outs[k] = tok.decode(g, skip_special_tokens=True).strip()
+        for k, g in zip(idx, gen[:, enc.input_ids.shape[1]:].tolist()):
+            eos_pos = next((i for i, token in enumerate(g) if token in eos_ids), None)
+            count = len(g) if eos_pos is None else eos_pos + 1
+            reason = "cap" if eos_pos is None else "eos"
+            outs[k] = (tok.decode(g[:count], skip_special_tokens=True).strip(), count, reason)
         i = j
         if i %% 50 < len(idx):
             print(f"worker {WORKER}: {i}/{len(order)} ({time.time()-t0:.0f}s)", flush=True)
     return outs
 
 EOS = {tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>")}
-gc_eos = model.generation_config.eos_token_id
-EOS |= set(gc_eos if isinstance(gc_eos, list) else [gc_eos])
+EOS |= generation_eos_ids()
 
-def long_answer(text, max_new=120, chunk=2048):
+def long_answer(text, max_new, chunk=2048):
     """Greedy decode with chunked prefill: attention memory stays ~chunk x length, so 16k+ prompts fit a T4."""
     ids = tok(text, return_tensors="pt").input_ids.to("cuda:0")
     cache = DynamicCache()
@@ -168,21 +185,25 @@ def long_answer(text, max_new=120, chunk=2048):
             out = model(input_ids=ids[:, s:s + chunk], past_key_values=cache, use_cache=True, logits_to_keep=1)
         nxt = out.logits[:, -1].argmax(-1, keepdim=True)
         gen = []
+        stop_reason = "cap"
         for _ in range(max_new):
             t = nxt.item()
             if t in EOS:
+                stop_reason = "eos"
                 break
             gen.append(t)
             out = model(input_ids=nxt, past_key_values=cache, use_cache=True)
             nxt = out.logits[:, -1].argmax(-1, keepdim=True)
     del cache
-    return tok.decode(gen, skip_special_tokens=True).strip()
+    count = len(gen) + int(stop_reason == "eos")
+    return tok.decode(gen, skip_special_tokens=True).strip(), count, stop_reason
 
 part = Path(f"/kaggle/working/answers_raw_{WORKER}.jsonl")
 done = {}
 if part.exists():
     for l in part.read_text().splitlines():
-        r = json.loads(l); done[(r["qid"], tuple(r["ids"]))] = r["answer"]
+        r = json.loads(l)
+        done[(r["qid"], tuple(r["ids"]))] = r
 print(f"worker {WORKER}: {len(keys)} answers to write, {len(done)} done", flush=True)
 t0 = time.time()
 with part.open("a") as f:
@@ -191,25 +212,29 @@ with part.open("a") as f:
             continue
         q = data[qid]
         try:
-            a = long_answer(chat(READ.format(ctx=context_text(q, ids), date=q.get("question_date", "?"), q=q["question"])))
+            prompt = chat(READ.format(ctx=context_text(q, ids), date=q.get("question_date", "?"), q=q["question"]))
+            a, count, reason = long_answer(prompt, args.max_answer_tokens)
         except torch.OutOfMemoryError:
-            torch.cuda.empty_cache(); a = "[OOM]"
-        done[(qid, ids)] = a
-        f.write(json.dumps({"qid": qid, "ids": list(ids), "answer": a}) + "\n"); f.flush()
+            torch.cuda.empty_cache()
+            a, count, reason = "[OOM]", None, "oom"
+        row = {"qid": qid, "ids": list(ids), "answer": a, "generated_tokens": count, "stop_reason": reason}
+        done[(qid, ids)] = row
+        f.write(json.dumps(row) + "\n"); f.flush()
         if n %% 25 == 0:
             print(f"worker {WORKER}: {n}/{len(keys)} ({time.time()-t0:.0f}s)", flush=True)
 answers = [done[k] for k in keys]
 judges = []
-for (qid, ids), ans in zip(keys, answers):
+for (qid, ids), row in zip(keys, answers):
     q = data[qid]
     kind = q["question_type"]
     tmpl = PREF if kind == "single-session-preference" else BASE.replace("{extra}", EXTRA.get(kind, ""))
-    judges.append(chat(tmpl.format(q=q["question"], a=q["answer"], r=ans)))
+    judges.append(chat(tmpl.format(q=q["question"], a=q["answer"], r=row["answer"])))
 verdicts = generate(judges, 4)
 with open(f"/kaggle/working/answers_{WORKER}.jsonl", "w") as f:
-    for (qid, ids), ans, v in zip(keys, answers, verdicts):
-        f.write(json.dumps({"qid": qid, "ids": list(ids), "answer": ans, "verdict": v,
-                            "correct": ans != "[OOM]" and v.strip().lower().startswith("yes")}) + "\n")
+    for row, (v, count, reason) in zip(answers, verdicts):
+        f.write(json.dumps({**row, "verdict": v,
+                            "correct": row["answer"] != "[OOM]" and v.strip().lower().startswith("yes"),
+                            "verdict_generated_tokens": count, "verdict_stop_reason": reason}) + "\n")
 print(f"worker {WORKER}: finished", flush=True)
 ''' % {"model": MODEL}
 
