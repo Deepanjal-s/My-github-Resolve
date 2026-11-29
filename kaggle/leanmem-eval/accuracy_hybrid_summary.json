@@ -1,0 +1,158 @@
+{
+ "fixed_k5|8000": {
+  "acc": 65.3,
+  "n": 479,
+  "acc_if_all_evidence": 77.5,
+  "acc_if_missing_evidence": 22.6,
+  "recall_all": 77.9,
+  "by_kind": {
+   "knowledge-update": [
+    83.3,
+    72
+   ],
+   "multi-session": [
+    45.6,
+    125
+   ],
+   "single-session-assistant": [
+    96.4,
+    56
+   ],
+   "single-session-preference": [
+    76.7,
+    30
+   ],
+   "single-session-user": [
+    90.6,
+    64
+   ],
+   "temporal-reasoning": [
+    46.2,
+    132
+   ]
+  }
+ },
+ "hybrid_k10|8000": {
+  "acc": 66.4,
+  "n": 479,
+  "acc_if_all_evidence": 69.9,
+  "acc_if_missing_evidence": 29.3,
+  "recall_all": 91.4,
+  "by_kind": {
+   "knowledge-update": [
+    87.5,
+    72
+   ],
+   "multi-session": [
+    48.8,
+    125
+   ],
+   "single-session-assistant": [
+    94.6,
+    56
+   ],
+   "single-session-preference": [
+    70.0,
+    30
+   ],
+   "single-session-user": [
+    89.1,
+    64
+   ],
+   "temporal-reasoning": [
+    47.7,
+    132
+   ]
+  }
+ },
+ "hybrid_k5|8000": {
+  "acc": 67.8,
+  "n": 479,
+  "acc_if_all_evidence": 75.7,
+  "acc_if_missing_evidence": 28.8,
+  "recall_all": 83.3,
+  "by_kind": {
+   "knowledge-update": [
+    84.7,
+    72
+   ],
+   "multi-session": [
+    50.4,
+    125
+   ],
+   "single-session-assistant": [
+    98.2,
+    56
+   ],
+   "single-session-preference": [
+    86.7,
+    30
+   ],
+   "single-session-user": [
+    90.6,
+    64
+   ],
+   "temporal-reasoning": [
+    47.0,
+    132
+   ]
+  }
+ },
+ "hybrid_margin6|8000": {
+  "acc": 69.1,
+  "n": 479,
+  "acc_if_all_evidence": 80.1,
+  "acc_if_missing_evidence": 28.4,
+  "recall_all": 78.7,
+  "by_kind": {
+   "knowledge-update": [
+    88.9,
+    72
+   ],
+   "multi-session": [
+    48.8,
+    125
+   ],
+   "single-session-assistant": [
+    98.2,
+    56
+   ],
+   "single-session-preference": [
+    66.7,
+    30
+   ],
+   "single-session-user": [
+    95.3,
+    64
+   ],
+   "temporal-reasoning": [
+    53.0,
+    132
+   ]
+  }
+ },
+ "paired|hybrid_k10|8000": {
+  "fixed": 45,
+  "broken": 40,
+  "p": 0.6646454904132143,
+  "multi_fixed": 15,
+  "multi_broken": 11,
+  "same_context": 0
+ },
+ "paired|hybrid_k5|8000": {
+  "fixed": 23,
+  "broken": 11,
+  "p": 0.05761267291381955,
+  "multi_fixed": 8,
+  "multi_broken": 2,
+  "same_context": 242
+ },
+ "paired|hybrid_margin6|8000": {
+  "fixed": 49,
+  "broken": 31,
+  "p": 0.05666442634512114,
+  "multi_fixed": 17,
+  "multi_broken": 13,
+  "same_context": 25
+ }
+}
