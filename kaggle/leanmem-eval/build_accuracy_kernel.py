@@ -27,7 +27,14 @@ NOTEBOOK = "leanmem-accuracy.ipynb"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("contexts", nargs="?", type=Path, default=DEFAULT_CONTEXTS)
+    parser.add_argument("--hybrid", action="store_true", help="score the hybrid contexts (separate kernel)")
     args = parser.parse_args()
+    global ARMS
+    name = "lme-leanmem-accuracy"
+    out_dir = "kernel-accuracy"
+    if args.hybrid:  # fixed_k5 is the BM25-candidate default, the comparator
+        ARMS = ("fixed_k5", "hybrid_k5", "hybrid_k10", "hybrid_margin6")
+        name, out_dir = "lme-leanmem-accuracy-hybrid", "kernel-accuracy-hybrid"
 
     with args.contexts.open(encoding="utf-8") as source:
         rows = [{field: row[field] for field in FIELDS} for row in map(json.loads, source)
@@ -87,12 +94,12 @@ def main():
         ),
     ], metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
     nbf.validate(notebook)
-    output = HERE / "kernel-accuracy"
+    output = HERE / out_dir
     output.mkdir(exist_ok=True)
     nbf.write(notebook, output / NOTEBOOK)
     metadata = {
-        "id": "deepanjalshukla95/lme-leanmem-accuracy",
-        "title": "lme leanmem accuracy",
+        "id": f"deepanjalshukla95/{name}",
+        "title": name.replace("-", " "),
         "code_file": NOTEBOOK,
         "language": "python",
         "kernel_type": "notebook",

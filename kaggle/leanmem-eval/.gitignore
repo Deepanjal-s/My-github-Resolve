@@ -4,3 +4,4 @@ out/
 kernel-accuracy/
 kernel-hybrid/
 out-*/
+kernel-accuracy-hybrid/
