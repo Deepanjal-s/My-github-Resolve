@@ -157,14 +157,38 @@ def fig3(sources):
 
 
 def fig4(sources):
-    """Placeholder until the reader-size summary schema is available."""
-    paths = sorted((KAGGLE / "reader-size").glob("*summary*.json"))
-    if not paths:
-        print("\nFig4 skipped: no kaggle/reader-size/*summary*.json found.")
+    """Accuracy by cap for each reader size (4B values come from the precision-packing summaries)."""
+    small = {"0.6B": "summary_0p6b.json", "1.7B": "summary_1p7b.json"}
+    paths = {k: KAGGLE / "reader-size" / v for k, v in small.items()}
+    packing = KAGGLE / "precision-packing"
+    four = [packing / "adaptive_summary_top5.json", packing / "precision_packing_summary.json",
+            packing / "out-matched" / "contexts.jsonl"]
+    if not all(p.is_file() for p in [*paths.values(), *four]):
+        print("\nFig4 skipped: reader-size or 4B summaries missing.")
         return
-    for path in paths:
-        read_json(path, sources)
-    print("\nFig4 skipped: reader-size summaries loaded; curve schema is pending.")
+    caps = [("top3", "top 3"), ("top5", "top 5"), ("cut6", "cut d=6"), ("top10", "top 10"),
+            ("top20", "top 20"), ("full", "full")]
+    curves = {}
+    for reader, path in paths.items():
+        d = read_json(path, sources)
+        curves[reader] = [d[f"{c} recent=0|8000"]["acc"] for c, _ in caps]
+    ad = read_json(four[0], sources)
+    main_run = read_json(four[1], sources)
+    full_arm = load_packing(packing / "out-matched", sources)["full recent=0|8000"]  # (n_msgs, all_ev, correct)
+    full_acc = round(100 * sum(correct for _, _, correct in full_arm.values()) / len(full_arm), 1)
+    curves["4B"] = [ad["top3 recent=0|8000"]["acc"], ad["top5 recent=0|8000"]["acc"],
+                    ad["cut6 recent=0|8000"]["acc"], main_run["top10 recent=0|8000"]["acc"],
+                    main_run["top20 recent=0|8000"]["acc"], full_acc]
+    fig, ax = plt.subplots(figsize=(3.3, 2.4))
+    for (reader, ys), colour, marker in zip(curves.items(), ("#0072B2", "#D55E00", "#009E73"), ("o", "s", "^")):
+        ax.plot(range(len(caps)), ys, marker=marker, color=colour, label=reader)
+        print(f"Fig4 {reader}: " + ", ".join(f"{c} {y}" for (c, _), y in zip(caps, ys)))
+    ax.set_xticks(range(len(caps)), [label for _, label in caps], rotation=30, ha="right")
+    ax.set_ylabel("Accuracy (%)")
+    ax.set_ylim(30, 75)
+    ax.legend(title="Reader", frameon=False, fontsize=7, ncol=3)
+    ax.grid(alpha=0.25)
+    save(fig, "fig4_reader_size")
 
 
 def main():
