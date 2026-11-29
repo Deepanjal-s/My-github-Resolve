@@ -9,11 +9,11 @@ md(r"""
 # Keyword vs. embedding vs. hybrid retrieval for chat memory (LongMemEval_s, 479 questions)
 
 The previous notebook ([What does your chatbot forget?](https://www.kaggle.com/code/deepanjalshukla95/what-does-your-chatbot-forget))
-found that recency-only memory loses most facts and that BM25 retrieval recovers them, but BM25 was weakest on
-**preference** questions and on **multi-session** questions that need several facts.
+used the 50-question dev split to compare recency-only memory with BM25. The findings on BM25 weaknesses for
+**preference** and **multi-session** questions come from the full split.
 
 This notebook runs the full benchmark with [memory-recall-bench](https://github.com/Deepanjal-s/memory-recall-bench)
-to test whether **embedding** retrieval, or a **hybrid** of the two, fixes those weaknesses. It embeds ~240k messages
+to compare BM25 with **embedding** retrieval and a **hybrid** of the two. It embeds distinct messages
 on a GPU, then replays every conversation at three context budgets.
 
 **Metric:** *evidence recall*, whether the answer-bearing message(s) are in the context the model would see.

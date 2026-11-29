@@ -6,24 +6,23 @@ md = lambda s: cells.append(nbf.v4.new_markdown_cell(s.strip()))
 code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip()))
 
 md(r"""
-# The AI pay penalty that isn't
+# Daily AI use and developer pay
 ### Do developers who use AI daily earn less? Untangling AI adoption, country and experience in the 2025 Stack Overflow survey
 
 In the raw 2025 Stack Overflow survey data, developers who use AI tools **daily** report **lower** pay than
 developers who don't use AI at all. A quick chart would conclude that AI use goes with lower pay.
 
-This notebook shows that the raw gap comes from **who** uses AI daily, and then estimates
-the gap between comparable developers:
+This notebook examines how the association between daily AI use and reported pay changes after
+accounting for country and other measured characteristics:
 
-1. **Raw comparison:** daily AI users earn less.
-2. **Composition:** where daily users live and how experienced they are.
+1. **Raw comparison:** daily AI users report lower pay.
+2. **Group characteristics:** where daily users live and how experienced they are.
 3. **Within-country view:** each developer's pay percentile *inside their own country*.
 4. **Regression ladder:** how the AI coefficient changes as controls are added, with 95% confidence intervals.
 5. **Prediction check:** does knowing someone's AI use help a gradient-boosted model predict their pay?
 6. **India section:** the same questions for Indian developers, including students looking at their first job.
 
-> **This is association, not causation.** People choose whether to use AI. The goal is to remove the most obvious
-> confounders and see what is left, not to claim that AI raises anyone's salary.
+> **The estimates describe associations.** The survey records self-selected AI use and self-reported pay.
 
 *Data: [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025), released under the Open Database License (ODbL 1.0).*
 """)
@@ -115,7 +114,7 @@ print(f"{d.Country.nunique()} countries; AI-use mix:")
 display(d.ai.value_counts(normalize=True).reindex(AI_ORDER).map("{:.1%}".format).rename(index=AI_LABEL).to_frame("share"))
 """)
 
-md("## 2. The raw comparison: daily AI users earn less")
+md("## 2. The raw comparison: daily AI users report lower pay")
 
 code(r"""
 raw_tbl = (d.groupby("ai")
@@ -136,11 +135,11 @@ plt.tight_layout(); plt.show()
 """)
 
 md(r"""
-Taken at face value, daily users earn several thousand dollars a year less than non-users.
+In the pooled survey data, daily users report earning several thousand dollars a year less than non-users.
 Before reading anything into that, it's worth checking whether the two groups are comparable. The next section looks at where each group lives.
 """)
 
-md("## 3. Composition: where the daily users are")
+md("## 3. Daily AI use by country and experience")
 
 code(r"""
 country_stats = (d.groupby("Country")
@@ -179,12 +178,11 @@ plt.tight_layout(); plt.show()
 """)
 
 md(r"""
-Both of the strongest drivers of pay, **country** and **experience**, are tilted the same way:
-daily AI use is more common in lower-paying countries and among junior developers. Pooling everyone
-therefore compares a junior developer in one country with a senior developer in another.
-The overall gap points the opposite way from the gaps inside each group (the same pattern as **Simpson's paradox**).
+Daily AI use is more common in lower-paying countries and among junior developers. The pooled comparison
+combines respondents across countries and experience levels. The estimated pay association reverses after
+controlling for country.
 
-## 4. A fairer view: pay percentile *within* each country
+## 4. Pay percentile *within* each country
 
 Each developer gets their pay rank among respondents **in the same country** (0 = lowest, 100 = highest).
 Country differences drop out entirely, and the average percentile of any group with no pay difference would be 50.
@@ -275,12 +273,12 @@ Among comparable developers, daily AI users report **a few percent higher** pay,
 excludes zero.
 
 The size matters as much as the sign. Experience and country explain most of the variance (R² rises from ~0.01
-to ~0.6), while the AI effect is a few percent. AI use is a minor factor in pay compared with those two.
+to ~0.6), while daily AI use is associated with a pay difference of a few percent.
 
 ## 6. Prediction check: does AI use help a model predict pay?
 
 Regression coefficients answer *"holding other things fixed"*. Another useful question is how much information a variable adds.
-I train LightGBM on `log(pay)` with 5-fold CV, **with and without** the AI columns, and compare out-of-fold error.
+This notebook trains LightGBM on `log(pay)` with 5-fold CV, **with and without** the AI columns, and compare out-of-fold error.
 Small differences between the two are expected and still informative.
 """)
 
@@ -346,8 +344,7 @@ md(r"""
 **Reading this:** a typical miss of 1.9× sounds large, but self-reported pay is noisy, and the model still clearly
 beats the country-median baseline. Almost all of its accuracy comes from **country** and **experience**. Adding the four AI
 columns lowers cross-validated error only slightly. Compare the gap with the across-seed spread in the table
-before treating it as real. This agrees with the regression: the AI association is real but small
-compared with where you work and how long you've worked.
+before treating it as real. This is consistent with the small pay association estimated in the adjusted regression.
 
 ## 7. India: what this means for students heading into their first job
 
@@ -414,11 +411,11 @@ In the language chart, most intervals overlap the median. PHP is the one clear o
 
 ## 8. Takeaways
 
-1. **"AI users earn less" is a composition effect.** Daily AI use is concentrated in lower-paying countries and among
-   junior developers. Pooling across countries reverses the sign.
-2. **Among comparable developers, daily AI users report slightly higher pay**, a few percent, with confidence intervals
+1. **The pay association reverses after controlling for country.** Daily AI users report lower pay in the pooled data
+   and higher pay in the country-adjusted model.
+2. **After adjustment for measured characteristics, daily AI users report slightly higher pay**, a few percent, with confidence intervals
    that exclude zero. The estimate is stable once country is controlled.
-3. **The effect is small.** Country and experience explain most of the explainable variance, and AI columns add little
+3. **The adjusted association is small.** Country and experience explain most of the explainable variance, and AI columns add little
    predictive power to a gradient-boosted model.
 4. **For students:** the experience curve dominates everything else here. Time spent building real experience
    (internships, open-source contributions, shipped projects) matters far more than any single tool.

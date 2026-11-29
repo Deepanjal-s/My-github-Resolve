@@ -16,7 +16,7 @@ REPO_URL = "https://github.com/Deepanjal-s/memory-recall-bench"
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 
 CELLS = [
-    md(f"""# Fewer, better passages beat more context
+    md(f"""# Can fewer passages improve answer accuracy?
 
 Can a reader answer memory questions more accurately when it sees only the highest-ranked
 hits? Top 5, 10, and 20 keep that many hits plus paired replies. Full 8k packs from the
@@ -115,7 +115,9 @@ for label, rows in arms.items():
     md("""## Paired accuracy versus full 8k
 
 A win means the listed arm alone answered correctly. A loss means full 8k alone answered
-correctly. The exact two-sided sign test uses only these discordant pairs."""),
+correctly. The exact two-sided sign test uses only these discordant pairs. The exploratory Top 5
+versus Full 8k comparison has an unadjusted p-value of 0.040 and is not significant after correction
+for the four comparisons against Full 8k."""),
     code("""def sign_test(rows, reference, questions):
     wins = sum(rows[q]["correct"] and not reference[q]["correct"] for q in questions)
     losses = sum(reference[q]["correct"] and not rows[q]["correct"] for q in questions)

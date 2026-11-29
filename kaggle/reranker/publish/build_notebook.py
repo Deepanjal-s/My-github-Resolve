@@ -17,7 +17,7 @@ cells = [
 
 Chat assistants with "memory" retrieve old messages and paste the best matches into the prompt. Earlier I
 found that giving a small reader 4x more retrieved context (4k → 16k tokens) raised **recall** from 63% to
-90% but left **answer accuracy** flat at ~59%: the extra near-misses distract the model.
+90% but left **answer accuracy** flat at ~59%. A later padding test was inconclusive about whether near-miss padding hurt accuracy more than random padding.
 
 This notebook tests the obvious next idea: **spend the effort on precision instead of volume.** A
 cross-encoder (`BAAI/bge-reranker-v2-m3`) re-scores the hybrid retriever's top 100 candidates, and the
@@ -115,29 +115,26 @@ bars = ax.bar(range(len(rows)), vals, color=["#9aa5b1"] * 3 + ["#3b6fd8"] * 2 + 
 ax.bar_label(bars, fmt="%.1f", fontsize=8); ax.set_xticks(range(len(rows))); ax.set_xticklabels(labels, fontsize=7)
 ax.set_ylim(50, 70); ax.set_ylabel("judged accuracy (%)"); ax.set_title("Best answers: re-ranked, mid-sized context")
 plt.tight_layout(); plt.show()"""),
-    md("""## 3. The distractor penalty is still there
+    md("""## 3. Accuracy when all evidence is present
 
-Accuracy *on questions where the context holds all the evidence*. If extra context were free, this would not
-drop as the budget grows."""),
+This comparison reports accuracy *on questions where each context holds all the evidence*. The set of questions can differ by arm and budget."""),
     code("""for a, b in rows:
     q = [r for r in acc[(a, b)].values() if r["recalled_all"]]
     print(f"{a:22s} {b//1000:>2}k  accuracy given all evidence {100*sum(r['correct'] for r in q)/len(q):5.1f}  (n={len(q)})")"""),
     md("""## What it shows
 
 - **Re-ranking is the first change in this benchmark that moves recall a lot at small budgets**: +7.8 points
-  at 2k and +8.4 at 4k, every budget significant. Replacing the hybrid order beats fusing with it.
+  at 2k and +8.4 at 4k. The 16k recall gain has an unadjusted p-value of 0.035 and does not survive
+  correction for multiple comparisons. Replacing the hybrid order yields higher recall than fusing with it.
 - **Some of it becomes accuracy**: re-ranked 8k (64.9%) is the best configuration measured, clearly better
   than the hybrid at 4k or 16k. Against the hybrid at the *same* budget the gain is ~3 points (borderline).
-- **Distractors still cost the reader**: accuracy given all evidence still falls from 4k to 8k. The re-ranker
-  wins by fitting the evidence into fewer tokens.
+- **Conditional accuracy falls as the budget grows**: accuracy given all evidence is lower at 8k than at 4k.
 
-**Caveats.** One reader and judge (Qwen3-4B). An AI assistant (not a person) re-graded 50 random judge verdicts and agreed on ~95%; the
-judge can be fooled by junk strings, so accuracy carries roughly ±2-3 points of judge noise (paired
-comparisons less, since both arms share it). A larger reader in 16-bit is the open test.
+**Caveats.** One reader and judge (Qwen3-4B). Claude agreed with 47 to 48 of 50 sampled judge verdicts from one 4k arm. No human audit was performed. A larger reader in 16-bit is the open test.
 
 Code, kernels and all earlier results (including two negative results):
 [memory-recall-bench results](https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results).
-Written with AI assistance; every number above is computed in this notebook from the saved outputs."""),
+Written with AI assistance. The benchmark tables use saved outputs."""),
 ]
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3"}})
