@@ -1,0 +1,158 @@
+{
+ "bm25_k5|8000": {
+  "acc": 59.7,
+  "n": 479,
+  "acc_if_all_evidence": 79.3,
+  "acc_if_missing_evidence": 20.6,
+  "recall_all": 66.6,
+  "by_kind": {
+   "knowledge-update": [
+    80.6,
+    72
+   ],
+   "multi-session": [
+    36.0,
+    125
+   ],
+   "single-session-assistant": [
+    94.6,
+    56
+   ],
+   "single-session-preference": [
+    50.0,
+    30
+   ],
+   "single-session-user": [
+    87.5,
+    64
+   ],
+   "temporal-reasoning": [
+    44.7,
+    132
+   ]
+  }
+ },
+ "fixed_k10|8000": {
+  "acc": 66.0,
+  "n": 479,
+  "acc_if_all_evidence": 75.0,
+  "acc_if_missing_evidence": 20.3,
+  "recall_all": 83.5,
+  "by_kind": {
+   "knowledge-update": [
+    80.6,
+    72
+   ],
+   "multi-session": [
+    46.4,
+    125
+   ],
+   "single-session-assistant": [
+    94.6,
+    56
+   ],
+   "single-session-preference": [
+    70.0,
+    30
+   ],
+   "single-session-user": [
+    87.5,
+    64
+   ],
+   "temporal-reasoning": [
+    53.0,
+    132
+   ]
+  }
+ },
+ "fixed_k5|8000": {
+  "acc": 65.3,
+  "n": 479,
+  "acc_if_all_evidence": 77.5,
+  "acc_if_missing_evidence": 22.6,
+  "recall_all": 77.9,
+  "by_kind": {
+   "knowledge-update": [
+    83.3,
+    72
+   ],
+   "multi-session": [
+    45.6,
+    125
+   ],
+   "single-session-assistant": [
+    96.4,
+    56
+   ],
+   "single-session-preference": [
+    76.7,
+    30
+   ],
+   "single-session-user": [
+    90.6,
+    64
+   ],
+   "temporal-reasoning": [
+    46.2,
+    132
+   ]
+  }
+ },
+ "margin6|8000": {
+  "acc": 69.5,
+  "n": 479,
+  "acc_if_all_evidence": 84.5,
+  "acc_if_missing_evidence": 27.2,
+  "recall_all": 73.9,
+  "by_kind": {
+   "knowledge-update": [
+    90.3,
+    72
+   ],
+   "multi-session": [
+    46.4,
+    125
+   ],
+   "single-session-assistant": [
+    98.2,
+    56
+   ],
+   "single-session-preference": [
+    76.7,
+    30
+   ],
+   "single-session-user": [
+    93.8,
+    64
+   ],
+   "temporal-reasoning": [
+    54.5,
+    132
+   ]
+  }
+ },
+ "paired|bm25_k5|8000": {
+  "fixed": 28,
+  "broken": 55,
+  "p": 0.004039208886669412,
+  "multi_fixed": 9,
+  "multi_broken": 21,
+  "same_context": 51
+ },
+ "paired|fixed_k10|8000": {
+  "fixed": 38,
+  "broken": 35,
+  "p": 0.8151212352249975,
+  "multi_fixed": 10,
+  "multi_broken": 9,
+  "same_context": 0
+ },
+ "paired|margin6|8000": {
+  "fixed": 42,
+  "broken": 22,
+  "p": 0.01685819004428113,
+  "multi_fixed": 12,
+  "multi_broken": 11,
+  "same_context": 34
+ }
+}
