@@ -25,7 +25,7 @@ DATA_URL = (
 
 def embedded_source():
     sources = {}
-    for repo, package in (("leanmem", "leanmem"), ("memory-recall-bench", "memory_recall_bench")):
+    for repo, package in (("leanmem", "threadrecall"), ("memory-recall-bench", "memory_recall_bench")):
         src = PROJECTS / repo / "src"
         for path in sorted((src / package).rglob("*.py")):
             sources[path.relative_to(src).as_posix()] = path.read_text(encoding="utf-8")
@@ -52,7 +52,7 @@ def main():
             "    subprocess.run([sys.executable, '-m', 'pip', 'install', *missing], check=True)\n"
         )
         evaluation = (
-            "from leanmem.embed import OnnxEmbedder\n\n"
+            "from threadrecall.embed import OnnxEmbedder\n\n"
             "evaluate(data, working / 'contexts.jsonl', CrossEncoderReranker(), "
             "expected=479, embedder=OnnxEmbedder())"
         )

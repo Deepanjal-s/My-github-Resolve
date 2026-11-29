@@ -8,7 +8,7 @@ from hashlib import sha256
 from statistics import mean
 from time import perf_counter
 
-from leanmem import CrossEncoderReranker, Memory, NoopReranker
+from threadrecall import CrossEncoderReranker, Memory, NoopReranker
 from memory_recall_bench.datasets import load_longmemeval
 
 BUDGET = 8000
