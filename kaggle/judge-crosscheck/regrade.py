@@ -25,6 +25,10 @@ RUNS = {  # dir -> arms (adapter names as saved in contexts.jsonl)
     "precision-packing/out-distractor": None,  # all arms in the file
     "precision-packing/out": None,
 }
+CAPVR = {  # --set capvr: cap-vs-reader 4B anchor + Qwen3-14B NF4 (all five arms each)
+    "cap-vs-reader/kaggle_out/4b": None,
+    "cap-vs-reader/kaggle_out/14b": None,
+}
 
 
 def templates():
@@ -35,10 +39,10 @@ def templates():
     return ns["BASE"], ns["EXTRA"], ns["PREF"]
 
 
-def load_runs():
+def load_runs(runs=None):
     """rows: list of dicts with run, arm, qid, answer, judge4b(bool)."""
     rows = []
-    for run, arms in RUNS.items():
+    for run, arms in (runs or RUNS).items():
         d = K / run
         ans = {}
         for p in sorted(d.glob("answers_[0-9]*.jsonl")):
@@ -70,6 +74,8 @@ def main():
     ap.add_argument("--limit", type=int, help="judge only this many new items (pilot)")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--set", choices=("default", "capvr"), default="default",
+                    help="capvr = cap-vs-reader 4B + 14B runs (verdict cache is shared)")
     args = ap.parse_args()
     out = HERE / f"verdicts_{re.sub(r'[^A-Za-z0-9.-]+', '_', args.model)}.jsonl"
     done = {}
@@ -78,9 +84,9 @@ def main():
             r = json.loads(line)
             done[r["key"]] = r
     data = {q["question_id"]: q for q in json.loads(DATA.read_text(encoding="utf-8"))}
-    rows = load_runs()
+    rows = load_runs(CAPVR if args.set == "capvr" else None)
     if args.score:
-        return score(rows, done, args.model)
+        return score(rows, done, args.model, args.set)
 
     BASE, EXTRA, PREF = templates()
     todo = {}
@@ -126,8 +132,9 @@ def main():
                     (getattr(u, "output_tokens_cost_nanodollars", 0) or 0)
             cost["n"] += 1
             cost["bad"] += not rec["valid"]
-            with out.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(rec) + "\n")
+            if v is not None:  # never cache API failures (e.g. expired proxy token): they would be skipped later
+                with out.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(rec) + "\n")
             if cost["n"] % 200 == 0:
                 print(f"{cost['n']}/{len(items)} ${cost['nd'] / 1e9:.3f}", flush=True)
 
@@ -137,7 +144,7 @@ def main():
           f"cost ${cost['nd'] / 1e9:.4f} (${cost['nd'] / 1e9 / max(cost['n'], 1) * len(todo):.2f} projected for all)")
 
 
-def score(rows, done, model):
+def score(rows, done, model, which="default"):
     by = {}
     agree = n = 0
     for r in rows:
@@ -156,6 +163,9 @@ def score(rows, done, model):
     pairs = [("cut6 recent=0|8000 @out-adaptive", "full recent=0|8000 @out-matched"),
              ("top5 recent=0|8000 @out-adaptive", "full recent=0|8000 @out-matched"),
              ("top3 recent=0|8000 @out-adaptive", "full recent=0|8000 @out-matched")]
+    if which == "capvr":
+        pairs = [(f"{c} recent=0|8000 @{size}", f"full recent=0|8000 @{size}")
+                 for size in ("4b", "14b") for c in ("top2", "top3", "top5", "cut6")]
     for d in by:
         if d.endswith("@out-distractor") and not d.startswith("top5 recent=0"):
             pairs.append((d, next((x for x in by if x.startswith("top5") and x.endswith("@out-distractor")), d)))
@@ -168,7 +178,8 @@ def score(rows, done, model):
             br = sum(by[b][x][j] and not by[a][x][j] for x in qs)
             print(f"  {a.split(' @')[0]} vs {b.split(' @')[0]} [{name} judge] n={len(qs)} {fx}/{br} p={sign_p(fx, br):.4f}")
             res[f"{a} vs {b} [{name}]"] = {"n": len(qs), "fixed": fx, "broken": br, "p": sign_p(fx, br)}
-    (HERE / f"regrade_{re.sub(r'[^A-Za-z0-9.-]+', '_', model)}.json").write_text(json.dumps(res, indent=1))
+    suffix = "" if which == "default" else f"_{which}"
+    (HERE / f"regrade_{re.sub(r'[^A-Za-z0-9.-]+', '_', model)}{suffix}.json").write_text(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":
