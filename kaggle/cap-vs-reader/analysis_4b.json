@@ -1,0 +1,145 @@
+{
+  "audit": {
+    "4b": {
+      "top2": {
+        "answer_cap_rate": 0.05010438413361169,
+        "missing_stop_reason_count": 0,
+        "oom_count": 0,
+        "invalid_verdict_count": 0
+      },
+      "top3": {
+        "answer_cap_rate": 0.04592901878914405,
+        "missing_stop_reason_count": 0,
+        "oom_count": 0,
+        "invalid_verdict_count": 0
+      },
+      "top5": {
+        "answer_cap_rate": 0.05219206680584551,
+        "missing_stop_reason_count": 0,
+        "oom_count": 0,
+        "invalid_verdict_count": 0
+      },
+      "cut6": {
+        "answer_cap_rate": 0.06263048016701461,
+        "missing_stop_reason_count": 0,
+        "oom_count": 0,
+        "invalid_verdict_count": 0
+      },
+      "full": {
+        "answer_cap_rate": 0.0709812108559499,
+        "missing_stop_reason_count": 0,
+        "oom_count": 0,
+        "invalid_verdict_count": 1
+      }
+    }
+  },
+  "accuracy": {
+    "4b": {
+      "top2": {
+        "n": 479,
+        "accuracy_pct": 56.2
+      },
+      "top3": {
+        "n": 479,
+        "accuracy_pct": 62.4
+      },
+      "top5": {
+        "n": 479,
+        "accuracy_pct": 66.2
+      },
+      "cut6": {
+        "n": 479,
+        "accuracy_pct": 68.3
+      },
+      "full": {
+        "n": 479,
+        "accuracy_pct": 62.0
+      }
+    }
+  },
+  "secondary": {
+    "family_size": 4,
+    "alpha": 0.05,
+    "tests": {
+      "4b/full-minus-top2": {
+        "positive": 75,
+        "negative": 47,
+        "ties": 357,
+        "mean_difference_pp": 5.845511482254697,
+        "p": 0.014170490597154386,
+        "p_holm": 0.042511471791463154,
+        "reject_after_holm": true
+      },
+      "4b/full-minus-top3": {
+        "positive": 55,
+        "negative": 57,
+        "ties": 367,
+        "mean_difference_pp": -0.41753653444676403,
+        "p": 0.9247750936572269,
+        "p_holm": 0.9247750936572269,
+        "reject_after_holm": false
+      },
+      "4b/full-minus-top5": {
+        "positive": 33,
+        "negative": 53,
+        "ties": 393,
+        "mean_difference_pp": -4.175365344467641,
+        "p": 0.03985362856053516,
+        "p_holm": 0.07970725712107032,
+        "reject_after_holm": false
+      },
+      "4b/full-minus-cut6": {
+        "positive": 31,
+        "negative": 61,
+        "ties": 387,
+        "mean_difference_pp": -6.263048016701461,
+        "p": 0.0023146015214254912,
+        "p_holm": 0.009258406085701965,
+        "reject_after_holm": true
+      }
+    }
+  },
+  "h3": {
+    "draws": 10000,
+    "sample_size": 75,
+    "seed": 52,
+    "comparisons": {
+      "4b/full-minus-top2": {
+        "full_cohort_difference_pp": 5.845511482254698,
+        "full_cohort_ties": 357,
+        "percentiles_pp": {
+          "2.5": -4.0,
+          "50": 5.333333333333333,
+          "97.5": 16.0
+        },
+        "opposite_sign_fraction": 0.1098,
+        "tied_draws": 560
+      },
+      "4b/full-minus-top3": {
+        "full_cohort_difference_pp": -0.4175365344467641,
+        "full_cohort_ties": 367,
+        "percentiles_pp": {
+          "2.5": -10.666666666666666,
+          "50": 0.0,
+          "97.5": 9.333333333333334
+        },
+        "opposite_sign_fraction": 0.4173,
+        "tied_draws": 995
+      },
+      "4b/full-minus-top5": {
+        "full_cohort_difference_pp": -4.175365344467641,
+        "full_cohort_ties": 393,
+        "percentiles_pp": {
+          "2.5": -13.333333333333334,
+          "50": -4.0,
+          "97.5": 4.0
+        },
+        "opposite_sign_fraction": 0.139,
+        "tied_draws": 777
+      }
+    }
+  },
+  "input_directories": {
+    "4b": "kaggle\\cap-vs-reader\\kaggle_out\\4b"
+  }
+}
