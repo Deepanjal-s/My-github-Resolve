@@ -1,0 +1,597 @@
+{
+  "post_hoc": true,
+  "descriptive": true,
+  "method": "Post hoc, descriptive analysis of saved 4B outputs. Fixed means the arm alone was correct and broken means the baseline alone was correct, using saved judge correctness flags. Each axis crosses two binary indicators, giving four states per axis. All evidence means at least one has_answer turn from every session with a marked turn. Position is the zero-based index of the first retained evidence message divided by the number of history messages, excluding headers and prompt text. Rendering orders sessions by date with haystack order as the tie-breaker and orders turns by numeric index. Deltas are arm minus baseline.",
+  "example_selection": "Examples are illustrative post hoc selections. For each requested outcome, the first two question IDs with full evidence in both contexts are shown. Whitespace is collapsed and each text field is limited to 240 characters.",
+  "dataset": "C:/Projects/My git Resolve/kaggle/longmemeval-full/data/longmemeval_s_cleaned.json",
+  "run_root": "C:/Projects/My git Resolve/kaggle/precision-packing",
+  "arms": {
+    "cut6": {
+      "run": "out-adaptive",
+      "adapter": "cut6 recent=0",
+      "budget": 8000
+    },
+    "full 8k": {
+      "run": "out-matched",
+      "adapter": "full recent=0",
+      "budget": 8000
+    },
+    "top5": {
+      "run": "out-distractor",
+      "adapter": "top5 recent=0",
+      "budget": 8000
+    },
+    "top5 + random": {
+      "run": "out-distractor",
+      "adapter": "top5+rand20 recent=0",
+      "budget": 8000
+    },
+    "top5 + near": {
+      "run": "out-distractor",
+      "adapter": "top5+near20 recent=0",
+      "budget": 8000
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "cut6",
+      "baseline": "full 8k",
+      "n": 479,
+      "outcomes": {
+        "fixed": 61,
+        "broken": 31,
+        "both_correct": 266,
+        "neither_correct": 121
+      },
+      "outcome_by_retention": {
+        "fixed": {
+          "both_all": 51,
+          "arm_only_all": 0,
+          "baseline_only_all": 5,
+          "neither_all": 5
+        },
+        "broken": {
+          "both_all": 14,
+          "arm_only_all": 0,
+          "baseline_only_all": 15,
+          "neither_all": 2
+        },
+        "both_correct": {
+          "both_all": 244,
+          "arm_only_all": 0,
+          "baseline_only_all": 16,
+          "neither_all": 6
+        },
+        "neither_correct": {
+          "both_all": 52,
+          "arm_only_all": 0,
+          "baseline_only_all": 22,
+          "neither_all": 47
+        }
+      },
+      "by_question_type": {
+        "knowledge-update": {
+          "fixed": 8,
+          "broken": 3,
+          "both_correct": 56,
+          "neither_correct": 5
+        },
+        "multi-session": {
+          "fixed": 21,
+          "broken": 11,
+          "both_correct": 38,
+          "neither_correct": 55
+        },
+        "single-session-assistant": {
+          "fixed": 3,
+          "broken": 1,
+          "both_correct": 52,
+          "neither_correct": 0
+        },
+        "single-session-preference": {
+          "fixed": 4,
+          "broken": 3,
+          "both_correct": 16,
+          "neither_correct": 7
+        },
+        "single-session-user": {
+          "fixed": 8,
+          "broken": 2,
+          "both_correct": 53,
+          "neither_correct": 1
+        },
+        "temporal-reasoning": {
+          "fixed": 17,
+          "broken": 11,
+          "both_correct": 51,
+          "neither_correct": 53
+        }
+      },
+      "position_and_length_when_both_all": {
+        "fixed": {
+          "n": 51,
+          "first_evidence_position": {
+            "arm": {
+              "mean": 0.09831932773109243,
+              "median": 0.0
+            },
+            "baseline": {
+              "mean": 0.27256339505101584,
+              "median": 0.21428571428571427
+            },
+            "delta": {
+              "mean": -0.17424406731992342,
+              "median": -0.14285714285714285
+            }
+          },
+          "messages": {
+            "arm": {
+              "mean": 7.215686274509804,
+              "median": 6
+            },
+            "baseline": {
+              "mean": 28.607843137254903,
+              "median": 28
+            },
+            "delta": {
+              "mean": -21.392156862745097,
+              "median": -24
+            }
+          }
+        },
+        "broken": {
+          "n": 14,
+          "first_evidence_position": {
+            "arm": {
+              "mean": 0.13605442176870747,
+              "median": 0.0
+            },
+            "baseline": {
+              "mean": 0.3719840273245846,
+              "median": 0.3939393939393939
+            },
+            "delta": {
+              "mean": -0.23592960555587714,
+              "median": -0.1984265734265734
+            }
+          },
+          "messages": {
+            "arm": {
+              "mean": 7.285714285714286,
+              "median": 7.0
+            },
+            "baseline": {
+              "mean": 30.785714285714285,
+              "median": 28.0
+            },
+            "delta": {
+              "mean": -23.5,
+              "median": -20.0
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "qid": "00ca467f",
+          "question_type": "multi-session",
+          "outcome": "fixed",
+          "question": "How many doctor's appointments did I go to in March?",
+          "gold": "2",
+          "arm": {
+            "all_evidence": true,
+            "messages": 14,
+            "first_evidence_index": 0,
+            "first_evidence_position": 0.0,
+            "answer": "You went to 3 doctor's appointments in March: 1. Orthopedic surgeon, Dr. Thompson – March 20th (knee follow-up) 2. Primary care physician, Dr. Smith – March 3rd (bronchitis diagnosis) 3. Neurologist, Dr. Johnson – April 1st (EMG test …",
+            "verdict": "Yes"
+          },
+          "baseline": {
+            "all_evidence": true,
+            "messages": 30,
+            "first_evidence_index": 0,
+            "first_evidence_position": 0.0,
+            "answer": "You went to three doctor's appointments in March: 1. With your orthopedic surgeon, Dr. Thompson, on March 20th (knee follow-up). 2. With your primary care physician, Dr. Smith, on March 3rd (bronchitis diagnosis). 3. With your …",
+            "verdict": "No"
+          }
+        },
+        {
+          "qid": "0100672e",
+          "question_type": "multi-session",
+          "outcome": "fixed",
+          "question": "How much did I spend on each coffee mug for my coworkers?",
+          "gold": "$12",
+          "arm": {
+            "all_evidence": true,
+            "messages": 8,
+            "first_evidence_index": 0,
+            "first_evidence_position": 0.0,
+            "answer": "You spent $60 in total on coffee mugs for your coworkers, which means $12 per mug (since there are 5 mugs).",
+            "verdict": "yes"
+          },
+          "baseline": {
+            "all_evidence": true,
+            "messages": 34,
+            "first_evidence_index": 16,
+            "first_evidence_position": 0.47058823529411764,
+            "answer": "You spent $60 on coffee mugs for your coworkers.",
+            "verdict": "no"
+          }
+        },
+        {
+          "qid": "06878be2",
+          "question_type": "single-session-preference",
+          "outcome": "broken",
+          "question": "Can you suggest some accessories that would complement my current photography setup?",
+          "gold": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+          "arm": {
+            "all_evidence": true,
+            "messages": 14,
+            "first_evidence_index": 8,
+            "first_evidence_position": 0.5714285714285714,
+            "answer": "Based on the provided chat history, there are no suggestions for accessories that complement a photography setup. The previous conversations covered topics like candle styling, healthy snacks, camera bags for Sony cameras, npm …",
+            "verdict": "No"
+          },
+          "baseline": {
+            "all_evidence": true,
+            "messages": 28,
+            "first_evidence_index": 18,
+            "first_evidence_position": 0.6428571428571429,
+            "answer": "I cannot provide specific recommendations for accessories that complement your photography setup without knowing the details of your current equipment. Please share more information about your camera, lenses, and workflow so I can offer …",
+            "verdict": "yes"
+          }
+        },
+        {
+          "qid": "09ba9854",
+          "question_type": "multi-session",
+          "outcome": "broken",
+          "question": "How much will I save by taking the train from the airport to my hotel instead of a taxi?",
+          "gold": "$50",
+          "arm": {
+            "all_evidence": true,
+            "messages": 8,
+            "first_evidence_index": 0,
+            "first_evidence_position": 0.0,
+            "answer": "You would save approximately $30–40 by taking the train instead of a taxi. Train cost: ~$9–11 (airport to Shinjuku) + ~$10–15 (taxi from Shinjuku to hotel) = ~$20–26 Taxi cost: ~$60 Savings: ~$34–$40. Note: Actual savings depend on your …",
+            "verdict": "no"
+          },
+          "baseline": {
+            "all_evidence": true,
+            "messages": 36,
+            "first_evidence_index": 12,
+            "first_evidence_position": 0.3333333333333333,
+            "answer": "By taking the train from Narita Airport to Shinjuku Station (approximately ¥3,020–¥2,520), you can save significantly compared to a taxi, which costs around ¥15,000–¥20,000 (about $140–$180 USD). For example: - Train (N'EX or Keisei …",
+            "verdict": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "arm": "top5 + random",
+      "baseline": "top5",
+      "n": 479,
+      "outcomes": {
+        "fixed": 27,
+        "broken": 48,
+        "both_correct": 269,
+        "neither_correct": 135
+      },
+      "outcome_by_retention": {
+        "fixed": {
+          "both_all": 22,
+          "arm_only_all": 0,
+          "baseline_only_all": 0,
+          "neither_all": 5
+        },
+        "broken": {
+          "both_all": 43,
+          "arm_only_all": 0,
+          "baseline_only_all": 0,
+          "neither_all": 5
+        },
+        "both_correct": {
+          "both_all": 246,
+          "arm_only_all": 0,
+          "baseline_only_all": 0,
+          "neither_all": 23
+        },
+        "neither_correct": {
+          "both_all": 59,
+          "arm_only_all": 0,
+          "baseline_only_all": 0,
+          "neither_all": 76
+        }
+      },
+      "by_question_type": {
+        "knowledge-update": {
+          "fixed": 3,
+          "broken": 7,
+          "both_correct": 55,
+          "neither_correct": 7
+        },
+        "multi-session": {
+          "fixed": 8,
+          "broken": 13,
+          "both_correct": 42,
+          "neither_correct": 62
+        },
+        "single-session-assistant": {
+          "fixed": 1,
+          "broken": 4,
+          "both_correct": 49,
+          "neither_correct": 2
+        },
+        "single-session-preference": {
+          "fixed": 3,
+          "broken": 5,
+          "both_correct": 17,
+          "neither_correct": 5
+        },
+        "single-session-user": {
+          "fixed": 2,
+          "broken": 5,
+          "both_correct": 55,
+          "neither_correct": 2
+        },
+        "temporal-reasoning": {
+          "fixed": 10,
+          "broken": 14,
+          "both_correct": 51,
+          "neither_correct": 57
+        }
+      },
+      "position_and_length_when_both_all": {
+        "fixed": {
+          "n": 22,
+          "first_evidence_position": {
+            "arm": {
+              "mean": 0.3827080003603364,
+              "median": 0.36134453781512604
+            },
+            "baseline": {
+              "mean": 0.12196969696969696,
+              "median": 0.0
+            },
+            "delta": {
+              "mean": 0.2607383033906394,
+              "median": 0.24812030075187969
+            }
+          },
+          "messages": {
+            "arm": {
+              "mean": 31.318181818181817,
+              "median": 30.0
+            },
+            "baseline": {
+              "mean": 8.545454545454545,
+              "median": 8.0
+            },
+            "delta": {
+              "mean": 22.772727272727273,
+              "median": 22.0
+            }
+          }
+        },
+        "broken": {
+          "n": 43,
+          "first_evidence_position": {
+            "arm": {
+              "mean": 0.3884191405398451,
+              "median": 0.3
+            },
+            "baseline": {
+              "mean": 0.22577519379844962,
+              "median": 0.125
+            },
+            "delta": {
+              "mean": 0.16264394674139548,
+              "median": 0.11764705882352941
+            }
+          },
+          "messages": {
+            "arm": {
+              "mean": 33.46511627906977,
+              "median": 32
+            },
+            "baseline": {
+              "mean": 8.093023255813954,
+              "median": 8
+            },
+            "delta": {
+              "mean": 25.372093023255815,
+              "median": 24
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "qid": "0100672e",
+          "question_type": "multi-session",
+          "outcome": "broken",
+          "question": "How much did I spend on each coffee mug for my coworkers?",
+          "gold": "$12",
+          "arm": {
+            "all_evidence": true,
+            "messages": 31,
+            "first_evidence_index": 18,
+            "first_evidence_position": 0.5806451612903226,
+            "answer": "You spent $60 on coffee mugs for your coworkers.",
+            "verdict": "no"
+          },
+          "baseline": {
+            "all_evidence": true,
+            "messages": 8,
+            "first_evidence_index": 0,
+            "first_evidence_position": 0.0,
+            "answer": "You spent $60 in total on coffee mugs for your coworkers, which means $12 per mug (since there are 5 mugs).",
+            "verdict": "yes"
+          }
+        },
+        {
+          "qid": "06878be2",
+          "question_type": "single-session-preference",
+          "outcome": "broken",
+          "question": "Can you suggest some accessories that would complement my current photography setup?",
+          "gold": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+          "arm": {
+            "all_evidence": true,
+            "messages": 30,
+            "first_evidence_index": 18,
+            "first_evidence_position": 0.6,
+            "answer": "I don't have information about your current photography setup, so I can't recommend specific accessories. Please provide details about your gear (e.g., camera model, lenses, tripod) so I can offer tailored suggestions.",
+            "verdict": "no"
+          },
+          "baseline": {
+            "all_evidence": true,
+            "messages": 8,
+            "first_evidence_index": 4,
+            "first_evidence_position": 0.5,
+            "answer": "I don't have specific information about your current photography setup to recommend complementary accessories. Please provide more details about your gear (e.g., camera model, lenses, tripod, etc.) so I can give you tailored suggestions.",
+            "verdict": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "arm": "top5 + near",
+      "baseline": "top5",
+      "n": 479,
+      "outcomes": {
+        "fixed": 22,
+        "broken": 52,
+        "both_correct": 265,
+        "neither_correct": 140
+      },
+      "outcome_by_retention": {
+        "fixed": {
+          "both_all": 15,
+          "arm_only_all": 0,
+          "baseline_only_all": 0,
+          "neither_all": 7
+        },
+        "broken": {
+          "both_all": 43,
+          "arm_only_all": 0,
+          "baseline_only_all": 0,
+          "neither_all": 9
+        },
+        "both_correct": {
+          "both_all": 246,
+          "arm_only_all": 0,
+          "baseline_only_all": 0,
+          "neither_all": 19
+        },
+        "neither_correct": {
+          "both_all": 66,
+          "arm_only_all": 0,
+          "baseline_only_all": 0,
+          "neither_all": 74
+        }
+      },
+      "by_question_type": {
+        "knowledge-update": {
+          "fixed": 3,
+          "broken": 8,
+          "both_correct": 54,
+          "neither_correct": 7
+        },
+        "multi-session": {
+          "fixed": 7,
+          "broken": 13,
+          "both_correct": 42,
+          "neither_correct": 63
+        },
+        "single-session-assistant": {
+          "fixed": 1,
+          "broken": 4,
+          "both_correct": 49,
+          "neither_correct": 2
+        },
+        "single-session-preference": {
+          "fixed": 1,
+          "broken": 5,
+          "both_correct": 17,
+          "neither_correct": 7
+        },
+        "single-session-user": {
+          "fixed": 0,
+          "broken": 8,
+          "both_correct": 52,
+          "neither_correct": 4
+        },
+        "temporal-reasoning": {
+          "fixed": 10,
+          "broken": 14,
+          "both_correct": 51,
+          "neither_correct": 57
+        }
+      },
+      "position_and_length_when_both_all": {
+        "fixed": {
+          "n": 15,
+          "first_evidence_position": {
+            "arm": {
+              "mean": 0.3485027424682597,
+              "median": 0.4166666666666667
+            },
+            "baseline": {
+              "mean": 0.14888888888888888,
+              "median": 0.0
+            },
+            "delta": {
+              "mean": 0.1996138535793708,
+              "median": 0.21666666666666667
+            }
+          },
+          "messages": {
+            "arm": {
+              "mean": 27.866666666666667,
+              "median": 28
+            },
+            "baseline": {
+              "mean": 8.266666666666667,
+              "median": 8
+            },
+            "delta": {
+              "mean": 19.6,
+              "median": 20
+            }
+          }
+        },
+        "broken": {
+          "n": 43,
+          "first_evidence_position": {
+            "arm": {
+              "mean": 0.3357210818137631,
+              "median": 0.2857142857142857
+            },
+            "baseline": {
+              "mean": 0.18449612403100776,
+              "median": 0.0
+            },
+            "delta": {
+              "mean": 0.15122495778275533,
+              "median": 0.09999999999999998
+            }
+          },
+          "messages": {
+            "arm": {
+              "mean": 28.6046511627907,
+              "median": 28
+            },
+            "baseline": {
+              "mean": 8.186046511627907,
+              "median": 8
+            },
+            "delta": {
+              "mean": 20.41860465116279,
+              "median": 20
+            }
+          }
+        }
+      },
+      "examples": []
+    }
+  ]
+}
