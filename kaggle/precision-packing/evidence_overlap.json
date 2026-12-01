@@ -1,0 +1,38 @@
+{
+ "cut6 vs full": {
+  "same marked turns": {
+   "n": 409,
+   "cap_only": 56,
+   "fill_only": 15,
+   "cap_acc": 74.1,
+   "fill_acc": 64.1,
+   "p": 1.04e-06
+  },
+  "cap keeps fewer (subset)": {
+   "n": 70,
+   "cap_only": 5,
+   "fill_only": 16,
+   "cap_acc": 34.3,
+   "fill_acc": 50.0,
+   "p": 0.0266
+  }
+ },
+ "top5 vs full": {
+  "same marked turns": {
+   "n": 409,
+   "cap_only": 43,
+   "fill_only": 21,
+   "cap_acc": 71.6,
+   "fill_acc": 66.3,
+   "p": 0.00815
+  },
+  "cap keeps fewer (subset)": {
+   "n": 70,
+   "cap_only": 10,
+   "fill_only": 12,
+   "cap_acc": 34.3,
+   "fill_acc": 37.1,
+   "p": 0.832
+  }
+ }
+}

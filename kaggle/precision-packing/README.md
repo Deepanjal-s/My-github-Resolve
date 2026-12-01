@@ -78,3 +78,16 @@ Scored with `score_position.py` → `position_summary.json`. All 479 pairs were 
 - **H_len is not supported under the pre-registered rule.** Both padded arms scored below top5 in the predicted direction (−4.0 and −3.5 pp, raw p < 0.05), but neither survives Holm adjustment (0.068 and 0.073).
 
 Interleaving the padding chronologically, arm (d), gives 61.8% (−4.4 pp vs top5, descriptive). In these three layouts, all padded arms scored 3.5–4.4 pp below top5, and the block order showed no significant effect. This gives no support to a position-only explanation of the error-analysis pattern. Adding padding changes length and content together, so these comparisons cannot separate the two.
+
+## Exact evidence-turn overlap (post hoc, 2 Dec 2026)
+
+`evidence_overlap.py` → `evidence_overlap.json`. For each question it compares the annotated evidence turns (`has_answer`) kept by a cap arm with those kept by the full 8k fill (same ranking, Qwen3-4B reader and judge). Every question has at least one marked turn. No cap arm ever kept a marked turn that fill lacked. Sign tests are unadjusted and descriptive.
+
+| Comparison | Evidence class | n | Cap % | Fill % | Cap only / fill only | p |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| cut6 vs full | same marked turns | 409 | 74.1 | 64.1 | 56 / 15 | 1.0e-6 |
+| cut6 vs full | cap keeps fewer | 70 | 34.3 | 50.0 | 5 / 16 | 0.027 |
+| top5 vs full | same marked turns | 409 | 71.6 | 66.3 | 43 / 21 | 0.008 |
+| top5 vs full | cap keeps fewer | 70 | 34.3 | 37.1 | 10 / 12 | 0.83 |
+
+When cut6 and fill hold exactly the same evidence turns, the shorter cut6 context scores 10 pp higher. The losses come from the 70 questions where the cut dropped evidence. The two 409-question subsets are not identical: 379 questions are shared.
