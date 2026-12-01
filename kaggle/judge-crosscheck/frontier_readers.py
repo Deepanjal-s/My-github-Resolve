@@ -75,6 +75,13 @@ def main():
     todo = [(q, arm) for q in sample for arm in ctx if (q, arm) not in done]
     print(f"{len(sample)} questions x {len(ctx)} arms; {len(done)} done; {len(todo)} to run", flush=True)
     lock, spent = threading.Lock(), {"usd": 0.0, "n": 0, "stop": False}
+    errors = {}
+    answers_file = H / f"frontier_{slug(a.reader)}__answers.jsonl"  # judge-independent reader answers
+    cached_answers = {}
+    if answers_file.exists():
+        for line in answers_file.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            cached_answers[(r["qid"], r["arm"])] = r["answer"]
 
     def cost(u):
         return ((getattr(u, "input_tokens_cost_nanodollars", 0) or 0) +
@@ -89,11 +96,16 @@ def main():
                                   q=q["question"])
         kind = q["question_type"]
         tmpl = D["PREF"] if kind == "single-session-preference" else D["BASE"].replace("{extra}", D["EXTRA"].get(kind, ""))
-        usd, err, ans, ver = 0.0, None, None, None
+        usd, err, ans, ver = 0.0, None, cached_answers.get((qid, arm)), None
         try:
-            with kbench.chats.new(f"r-{qid}-{arm}") as ch:
-                ans = (reader.prompt(prompt) or "").strip()
-                usd += cost(ch.usage)
+            if ans is None:
+                with kbench.chats.new(f"r-{qid}-{arm}") as ch:
+                    ans = (reader.prompt(prompt) or "").strip()
+                    usd += cost(ch.usage)
+                with lock:  # keep paid reader answers even if the judge call fails
+                    cached_answers[(qid, arm)] = ans
+                    with answers_file.open("a", encoding="utf-8") as f:
+                        f.write(json.dumps({"qid": qid, "arm": arm, "answer": ans}) + "\n")
             with kbench.chats.new(f"j-{qid}-{arm}") as ch:
                 ver = (judge.prompt(tmpl.format(q=q["question"], a=q["answer"], r=ans)) or "").strip()
                 usd += cost(ch.usage)
@@ -109,6 +121,8 @@ def main():
             if err is None:
                 with out.open("a", encoding="utf-8") as f:
                     f.write(json.dumps(rec) + "\n")
+            else:
+                errors[err.split("(")[0]] = errors.get(err.split("(")[0], 0) + 1
             if spent["usd"] >= a.budget:
                 spent["stop"] = True
             if spent["n"] % 50 == 0:
@@ -119,6 +133,7 @@ def main():
     per = spent["usd"] / max(spent["n"], 1)
     print(f"ran {spent['n']}, spent ${spent['usd']:.3f} (${per:.4f}/item; ${per * len(sample) * len(ctx):.2f} for "
           f"{len(sample)} q x {len(ctx)} arms){' STOPPED at budget' if spent['stop'] else ''}")
+    print(f"errors (not cached, retried next run): {errors or 'none'}")
 
 
 def score(done, sample, a):
