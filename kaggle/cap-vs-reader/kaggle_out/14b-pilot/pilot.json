@@ -1,0 +1,78 @@
+{
+  "devices": [
+    {
+      "device": 0,
+      "gpu_name": "Tesla T4",
+      "max_memory_allocated": 12112199680,
+      "max_memory_reserved": 12874416128,
+      "judge_seconds": 0.5331675080000196,
+      "worker_seconds": 362.24638808500004,
+      "prompts": [
+        {
+          "qid": "4100d0a0",
+          "sample": "shortest",
+          "estimated_input_tokens": 2006,
+          "input_tokens": 1642,
+          "generated_tokens": 35,
+          "stop_reason": "eos",
+          "wall_seconds": 10.530144524999969
+        },
+        {
+          "qid": "c7cf7dfd",
+          "sample": "longest",
+          "estimated_input_tokens": 8254,
+          "input_tokens": 7090,
+          "generated_tokens": 26,
+          "stop_reason": "eos",
+          "wall_seconds": 24.207318861999966
+        },
+        {
+          "qid": "e47becba",
+          "sample": "shortest",
+          "estimated_input_tokens": 1583,
+          "input_tokens": 1404,
+          "generated_tokens": 10,
+          "stop_reason": "eos",
+          "wall_seconds": 5.279614560000027
+        }
+      ]
+    },
+    {
+      "device": 1,
+      "gpu_name": "Tesla T4",
+      "max_memory_allocated": 12112204800,
+      "max_memory_reserved": 12394168320,
+      "judge_seconds": 0.5041733379999869,
+      "worker_seconds": 362.26077996799995,
+      "prompts": [
+        {
+          "qid": "75499fd8",
+          "sample": "shortest",
+          "estimated_input_tokens": 3530,
+          "input_tokens": 3069,
+          "generated_tokens": 17,
+          "stop_reason": "eos",
+          "wall_seconds": 11.64233673900003
+        },
+        {
+          "qid": "c8f1aeed",
+          "sample": "longest",
+          "estimated_input_tokens": 8273,
+          "input_tokens": 6900,
+          "generated_tokens": 26,
+          "stop_reason": "eos",
+          "wall_seconds": 24.327500502000078
+        },
+        {
+          "qid": "e982271f",
+          "sample": "longest",
+          "estimated_input_tokens": 8284,
+          "input_tokens": 7744,
+          "generated_tokens": 27,
+          "stop_reason": "eos",
+          "wall_seconds": 47.814384700000005
+        }
+      ]
+    }
+  ]
+}
