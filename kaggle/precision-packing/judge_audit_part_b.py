@@ -5,9 +5,7 @@ agreement cases (both arms judged correct / both judged wrong), so the audit als
 """
 import argparse, csv, json, random
 from pathlib import Path
-import importlib.util
 
-spec = importlib.util.spec_from_file_location("a", Path(__file__).with_name("judge_audit_sample.py"))
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("--data", type=Path, required=True)
 ap.add_argument("--part-a-key", type=Path, required=True)
