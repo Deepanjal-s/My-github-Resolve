@@ -46,7 +46,18 @@ Estimated T4×2 session hours per arm, including judging and excluding fixed sta
 | sessions-top3 (optional) | 0.7–1.1 | — | — |
 | sessions-full (optional) | 0.8–1.2 | — | — |
 
-The primary 4B + 14B plan totals 9.0–16.0 T4×2 session hours including roughly 0.5–1 hour combined setup. Optional sessions add about 1.7–2.8 hours including setup. Deduplication yields 1,979 prompts out of 2,395 arm rows per reader and 826 out of 958 for the optional run, so the estimates omit that saving. If charged per device, multiply dual-card hours by two and defer H2 if needed to stay within 30 hours. A single-GPU run may take roughly twice the wall time. Before a full sweep, time representative short and longest full prompts with judgment and check peak allocated/reserved memory. 14B fit, Kaggle image compatibility and actual quota usage remain unverified.
+The primary 4B + 14B plan totals 9.0–16.0 T4×2 session hours including roughly 0.5–1 hour combined setup. Optional sessions add about 1.7–2.8 hours including setup. Deduplication yields 1,979 prompts out of 2,395 arm rows per reader and 826 out of 958 for the optional run, so the estimates omit that saving. If charged per device, multiply dual-card hours by two and defer H2 if needed to stay within 30 hours. A single-GPU run may take roughly twice the wall time.
+
+Build the hardware pilots from the lab worktree root. After coordinator review, submit the 14B pilot on the same accelerator configuration planned for the sweep. Repeat with `8b` in place of `14b` to measure the fallback.
+
+```powershell
+python kaggle/cap-vs-reader/build_kernel.py --pilot
+kaggle kernels push -p kaggle/cap-vs-reader/kernel-14b-pilot --accelerator NvidiaTeslaT4
+```
+
+Open only `pilot.json` from the notebook output. Both pilots answer and judge the same three shortest and three longest `full` prompts, selected by estimated input length. The report gives the reader's actual input and generated token counts, stop reason and wall time for each prompt, plus judge time, GPU name and peak allocated/reserved CUDA memory in bytes for each card across both stages. Keep `pilot_verdicts_sealed.json` closed until the larger reader choice is recorded.
+
+Use 14B if all sampled prompts complete without OOM, every card peaks below **14.5 GB reserved** (14,500,000,000 bytes), and the projected full sweep fits the remaining weekly GPU quota. For a conservative projection, take the slowest reader wall time among the three longest prompts and add the largest per-card judge time per prompt (`judge_seconds` divided by that card's prompt count). Multiply their sum by 1,979 deduplicated prompts divided across the workers, rounding the prompt count per worker up. Add setup time and convert to charged GPU hours using the quota's billing basis. Each worker's `worker_seconds` minus its reader and judge times gives a partial setup estimate. Budget for notebook startup and dependency installation separately. If 14B fails these checks, use 8B and use its pilot to check fit and quota. Actual Kaggle runtime and quota usage remain unverified.
 
 ## Build, submit and score
 

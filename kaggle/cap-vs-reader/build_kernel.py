@@ -9,6 +9,7 @@ import re
 import runpy
 import sys
 from tempfile import TemporaryDirectory
+from textwrap import dedent
 
 import nbformat as nbf
 
@@ -120,7 +121,81 @@ def validate_rows(rows, convs, arms):
             raise ValueError(f"Unknown context IDs for {r['qid']}")
 
 
-def worker_source(size):
+def pilot_rows(rows, convs):
+    from memory_recall_bench.types import approx_tokens
+
+    questions = {c.id: approx_tokens(c.question) for c in convs}
+    turns = {c.id: {m.id: approx_tokens(f"{m.role}: {m.content}") for m in c.messages} for c in convs}
+
+    def estimate(r):
+        qid, ids = r["qid"], r["ids"]
+        sessions = {mid.rsplit(":", 1)[0] for mid in ids}
+        return questions[qid] + sum(turns[qid][mid] for mid in ids) + len(sessions) * 10
+
+    ordered = sorted((r for r in rows if r["adapter"] == "full recent=0"),
+                     key=lambda r: (estimate(r), r["qid"]))
+    return [{key: r[key] for key in ("qid", "adapter", "ids")} |
+            {"estimated_input_tokens": estimate(r), "sample": sample}
+            for sample, selected in (("shortest", ordered[:3]), ("longest", ordered[-3:]))
+            for r in selected]
+
+
+def instrument_pilot(worker):
+    # Keep answers in memory until the shared judge consumes them.
+    worker = worker.replace('data = {', 'worker_started = time.perf_counter()\ndata = {', 1)
+    start = worker.index("part = Path(")
+    body = worker[worker.index("        q = data[qid]", start):worker.index("        f.write(", start)]
+    body = dedent(body).replace('try:\n    prompt = ', 'prompt = ', 1)
+    body = body.replace('    a, count, reason = long_answer', '''input_tokens = len(tok(prompt).input_ids)
+started = time.perf_counter()
+try:
+    a, count, reason = long_answer''', 1)
+    body += '''reports.append({"qid": qid, "sample": items[(qid, ids)]["sample"],
+                "estimated_input_tokens": items[(qid, ids)]["estimated_input_tokens"],
+                "input_tokens": input_tokens, "generated_tokens": count,
+                "stop_reason": reason, "wall_seconds": time.perf_counter() - started})
+'''
+    end = worker.index("answers = [done[k]", start)
+    worker = (worker[:start] + "done, reports = {}, []\n"
+              + "for qid, ids in keys:\n" + "".join("    " + line + "\n" for line in body.splitlines())
+              + worker[end:])
+    start = worker.index("verdicts = generate(judges, 4)")
+    return worker[:start] + '''started = time.perf_counter()
+verdicts = generate(judges, 4)
+judge_seconds = time.perf_counter() - started
+work = Path("/kaggle/working")
+(work / f"pilot_device_{WORKER}.json").write_text(json.dumps({
+    "device": WORKER,
+    "gpu_name": torch.cuda.get_device_name(0),
+    "max_memory_allocated": torch.cuda.max_memory_allocated(0),
+    "max_memory_reserved": torch.cuda.max_memory_reserved(0),
+    "judge_seconds": judge_seconds,
+    "worker_seconds": time.perf_counter() - worker_started,
+    "prompts": reports,
+}))
+(work / f"pilot_sealed_{WORKER}.json").write_text(json.dumps([
+    {"qid": row["qid"], "verdict": verdict,
+     "correct": row["stop_reason"] != "oom" and verdict.strip().lower().startswith("yes")}
+    for row, (verdict, _, _) in zip(answers, verdicts)
+]))
+'''
+
+
+PILOT_OUTPUT = """devices, verdicts = [], []
+for i in range(workers):
+    hardware = work / f'pilot_device_{i}.json'
+    sealed = work / f'pilot_sealed_{i}.json'
+    devices.append(json.loads(hardware.read_text()))
+    verdicts.extend(json.loads(sealed.read_text()))
+(work / 'pilot.json').write_text(json.dumps({'devices': devices}, indent=2))
+(work / 'pilot_verdicts_sealed.json').write_text(json.dumps(verdicts, indent=2))
+for i in range(workers):
+    (work / f'pilot_device_{i}.json').unlink()
+    (work / f'pilot_sealed_{i}.json').unlink()
+"""
+
+
+def worker_source(size, pilot=False):
     shared = runpy.run_path(str(HERE.parent / "reader-size/build_kernel.py"))
     reader = READERS[size]
     worker = shared["build_worker"](reader)
@@ -135,12 +210,14 @@ def worker_source(size):
             "model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.float16,\n"
             '                                             device_map="cuda:0", quantization_config=quant).eval()'
         ), 1)
+    if pilot:
+        worker = instrument_pilot(worker)
     compile(worker, "worker.py", "exec")
     return worker
 
 
-def write_kernel(size, rows, max_answer_tokens, sessions=False):
-    suffix = f"{size}-sessions" if sessions else size
+def write_kernel(size, rows, max_answer_tokens, sessions=False, pilot=False):
+    suffix = f"{size}-pilot" if pilot else (f"{size}-sessions" if sessions else size)
     kid = f"lme-cap-vs-reader-{suffix}"
     payload = "\n".join(json.dumps(r) for r in rows) + "\n"
     blob = base64.b64encode(gzip.compress(payload.encode(), compresslevel=9, mtime=0)).decode()
@@ -162,7 +239,7 @@ def write_kernel(size, rows, max_answer_tokens, sessions=False):
             f"urllib.request.urlretrieve({DATA_URL!r}, work / 'lme.json')\n"
             f"(work / 'contexts.jsonl').write_bytes(gzip.decompress(base64.b64decode({blob!r})))"
         ),
-        nbf.v4.new_code_cell("%%writefile /kaggle/working/worker.py\n" + worker_source(size)),
+        nbf.v4.new_code_cell("%%writefile /kaggle/working/worker.py\n" + worker_source(size, pilot)),
         nbf.v4.new_code_cell(
             "import json, os, subprocess, sys, torch\n"
             "workers = torch.cuda.device_count()\n"
@@ -175,11 +252,12 @@ def write_kernel(size, rows, max_answer_tokens, sessions=False):
             "codes = [proc.wait() for proc in procs]\n"
             "if any(codes):\n"
             "    raise RuntimeError(f'Worker exit codes: {codes}')\n"
+            + (PILOT_OUTPUT if pilot else
             "for i in range(workers):\n"
             "    raw = work / f'answers_raw_{i}.jsonl'\n"
             "    if any(json.loads(line)['stop_reason'] == 'oom' for line in raw.read_text().splitlines()):\n"
-            "        raise RuntimeError(f'Worker {i} had OOM answers. Resolve before scoring.')\n"
-            "(work / 'lme.json').unlink()"
+            "        raise RuntimeError(f'Worker {i} had OOM answers. Resolve before scoring.')\n")
+            + "(work / 'lme.json').unlink()"
         ),
     ])
     folder = HERE / f"kernel-{suffix}"
@@ -209,6 +287,7 @@ def main():
     parser.add_argument("--bench-src", type=Path, default=MAIN / "projects/memory-recall-bench/src")
     parser.add_argument("--max-answer-tokens", type=int, default=120)
     parser.add_argument("--sessions", action="store_true", help="also build the optional 4B whole-session kernel")
+    parser.add_argument("--pilot", action="store_true", help="build only the 14B and 8B hardware pilots")
     args = parser.parse_args()
     if args.max_answer_tokens < 1:
         parser.error("--max-answer-tokens must be positive")
@@ -220,6 +299,11 @@ def main():
         raise ValueError(f"Expected 479 evidence questions, found {len(convs)}")
     rank = fixed_rank(convs, read_json(args.keywords), read_json(args.scores)["scores"])
     rows = saved_contexts(args, convs, rank)
+    if args.pilot:
+        sample = pilot_rows(rows, convs)
+        for size in ("14b", "8b"):
+            write_kernel(size, sample, args.max_answer_tokens, pilot=True)
+        return
     for size in READERS:
         write_kernel(size, rows, args.max_answer_tokens)
     if args.sessions:
