@@ -91,7 +91,7 @@ python kaggle/precision-packing/score_answers.py $outDir --base $base --base-bud
 
 ## Results (1 Dec 2026): 4B anchor vs Qwen3-14B NF4
 
-The 14B kernel finished in one T4×2 session (~4.4 h wall). Both readers saw identical contexts (all 2,395 arm rows match by adapter, qid and sorted IDs). The audit shows no OOMs, no missing stop reasons, and one invalid verdict per reader (4B full, 14B top2). The 120-token answer cap was hit in 6.5–10.0% of 14B answers (full: 10.0%) versus 4.6–7.1% for 4B. `analysis_14b.json` holds the full output of `analyze.py --anchor kaggle_out/4b --larger kaggle_out/14b`.
+The 14B kernel finished in one T4×2 session (~4.4 h wall). Both readers saw identical contexts: all 2,395 arm rows match on (adapter, qid, sorted message IDs) at the 8,000-token budget. The audit shows no OOMs, no missing stop reasons, and one invalid verdict per reader (4B full, 14B top2). The 120-token answer cap was hit in 6.5–10.0% of 14B answers (full: 10.0%) versus 4.6–7.1% for 4B. `analysis_14b.json` holds the full output of `analyze.py --anchor kaggle_out/4b --larger kaggle_out/14b`.
 
 | Arm | 4B % | 14B NF4 % |
 | --- | ---: | ---: |
@@ -104,12 +104,12 @@ The 14B kernel finished in one T4×2 session (~4.4 h wall). Both readers saw ide
 **H1 (primary), not supported.** D = full − top5 moves 2.5 pp toward fill at 14B, but the paired sign test is 63 positive / 52 negative / 364 tied, p = 0.35.
 
 **Secondary tests (Holm over the 8 prespecified tests).**
-- 4B: cut6 beats fill (61/31, Holm p = 0.016). Fill beats top2 (75/47, raw p = 0.014), but this no longer survives Holm at p = 0.085. The Holm p of 0.042 recorded in commit 068556a used only the four 4B tests. top5 > fill has raw p = 0.040 and Holm p = 0.20.
+- 4B: cut6 beats fill (61/31, Holm p = 0.016). Fill beats top2 (75/47, raw p = 0.014), but this no longer survives Holm at p = 0.085. The Holm p of 0.042 in commit 068556a (0.0425, family of the four 4B tests only) is superseded. top5 > fill has raw p = 0.040 and Holm p = 0.20.
 - 14B: fill beats top2 (79/39, Holm p = 0.002). The 14B fill-vs-top3, top5 and cut6 comparisons are all non-significant (raw p 0.42–0.48).
 
-**What this means (Qwen judge only).** With the Qwen3-4B judge alone, the larger reader seems to close most of the gap between capping and filling. At 14B the cut6 lead over fill falls from 6.3 pp to 1.5 pp, and the top5 lead from 4.2 pp to 1.7 pp. Neither 14B lead is significant. The external judges below weaken this reading.
+**What this means (Qwen judge only).** Under the Qwen3-4B judge, the cut6 lead over fill is 6.3 pp at 4B and 1.5 pp at 14B, and the top5 lead is 4.2 pp and 1.7 pp. Neither 14B lead is significant. These are descriptive changes: the prespecified shift test (H1) is not significant, so shrinkage is not established. The external judges below weaken this reading further.
 
-**External judges (Kaggle Benchmarks proxy, ~$1.2; `kaggle/judge-crosscheck/regrade.py --set capvr`, `capvr_h1.py` → `capvr_judges.json`).** Gemini 3.1 Flash-Lite, GPT-5.4-nano and Claude Sonnet 5 regraded every answer with the same LongMemEval templates. Agreement with the Qwen judge was 93.6–93.9%. All three external judges score the 14B fill lower than the Qwen judge does (59.3–62.6 vs 65.3); 14B fill hits the 120-token answer cap most often (10%). Unadjusted sign tests:
+**External judges (Kaggle Benchmarks proxy, ~$1.2; `kaggle/judge-crosscheck/regrade.py --set capvr`, `capvr_h1.py` → `capvr_judges.json`).** Gemini 3.1 Flash-Lite, GPT-5.4-nano and Claude Sonnet 5 regraded every answer with the same LongMemEval templates. Gemini returned invalid verdicts for 12 distinct answers (15 arm rows); those rows are dropped from its paired tests, leaving 473 complete H1 questions for Gemini and 479 for the other judges. Agreement with the Qwen judge was 93.6–93.9%. All three external judges score the 14B fill lower than the Qwen judge does (59.3–62.6 vs 65.3); 14B fill hits the 120-token answer cap most often (10%). Unadjusted sign tests:
 
 | Judge | H1 (pos/neg, p) | 14B top5 vs fill (cap-only/fill-only, p) | 14B cut6 vs fill (p) | 4B cut6 vs fill (p) |
 | --- | --- | --- | --- | --- |
@@ -117,14 +117,14 @@ The 14B kernel finished in one T4×2 session (~4.4 h wall). Both readers saw ide
 | Gemini Flash-Lite | 55/50, 0.70 | 48/28, 0.029 | 44/35, 0.37 | 57/30, 0.005 |
 | GPT-5.4-nano | 61/58, 0.85 | 54/33, 0.031 | 53/37, 0.11 | 52/36, 0.11 |
 | Sonnet 5 | 65/46, 0.087 | 43/30, 0.16 | 39/32, 0.48 | 58/30, 0.004 |
-| Majority of 3 external | 56/48, 0.49 | 45/27, 0.044 | 44/33, 0.25 | — |
+| Majority of 3 external | 56/48, 0.49 | 45/27, 0.044 | 44/33, 0.25 | 55/30, 0.009 |
 
-The majority vote falls back to the Qwen verdict for the few rows where Gemini's verdict was invalid.
+The majority vote uses all valid external verdicts. When Gemini's verdict is invalid, a 1-1 split between the other two is broken by the Qwen verdict; this happened on 1 of the 15 rows.
 
-**Conclusion.** H1 is unsupported under every judge. Whether the top5 advantage persists at 14B depends on the judge: it is significant (unadjusted) under two of three external judges and under their majority, but not under Qwen or Sonnet. The defensible claim is that a 14B NF4 reader does not reverse the benefit of capping in our setup, and may shrink it; we cannot say it vanishes. The clean reversal appears only with the Gemini Flash-Lite frontier reader (`kaggle/judge-crosscheck`), which differs in more than size.
+**Conclusion.** H1 is not supported under any judge. At 14B every judge's point estimate still favours top5 over fill, significantly (unadjusted) under Gemini, nano and the three-judge majority, and not under Qwen or Sonnet. We observe no reversal of the cap benefit at 14B; whether it shrinks is unresolved. In our runs, fill beat the caps only with the Gemini Flash-Lite frontier reader (`kaggle/judge-crosscheck`), which differs in more than size.
 
 **Comparison with Knight et al.** Knight et al. tested 14B with top2/top3 caps and found fill ≥ caps. Our 14B agrees in sign: fill − top3 = +1.9 pp (n.s.) and fill − top2 = +8.4 pp (significant).
 
-**H3 (75-question resamples, seed 52).** At 14B, 30% of draws reverse the sign of fill − top3 and 30% reverse fill − top5. At 4B the reversal rates are 42% and 14%. A 75-question cohort cannot reliably tell these arms apart.
+**H3 (75-question resamples, seed 52).** At 14B, 30% of draws reverse the sign of fill − top3 and 30% reverse fill − top5. At 4B the reversal rates are 42% and 14%. 75-question subsamples of this cohort often reverse the full-cohort direction for these comparisons.
 
 **Caveats.** The 14B result is confounded with NF4 quantization and checkpoint (Qwen3-14B hybrid, thinking off, versus 4B-Instruct-2507). The Qwen judge is the same checkpoint as the 4B reader. The external judges are automated too; no human audit has been done yet.

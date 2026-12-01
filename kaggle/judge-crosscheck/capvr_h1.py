@@ -17,7 +17,8 @@ for r in rows:
     k = R.key(r["qid"], r["answer"])
     js = {"qwen": r["judge4b"], **{n: v[n].get(k) for n in JUDGES}}
     ext = [js[n] for n in JUDGES if js[n] is not None]
-    js["majority"] = sum(ext) * 2 > len(ext) if len(ext) == 3 else (None if not ext else (sum(ext) * 2 > len(ext) if len(ext) % 2 else js["qwen"]))
+    # majority of valid external verdicts; Qwen breaks a 1-1 tie (or stands in when none is valid)
+    js["majority"] = js["qwen"] if not ext or sum(ext) * 2 == len(ext) else sum(ext) * 2 > len(ext)
     for j, c in js.items():
         grade.setdefault(j, {}).setdefault((size, arm), {})[r["qid"]] = c
 
