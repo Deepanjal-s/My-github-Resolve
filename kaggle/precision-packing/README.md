@@ -59,7 +59,7 @@ The generated private GPU kernel is `kernel-position`, with ID
 
 ### Result (1 Dec 2026)
 
-Scored with `score_position.py` → `position_summary.json`. All 479 pairs were present for each comparison. There were no OOMs in (b) or (c) and one invalid verdict in each, scored incorrect. The 120-token answer cap was hit 26 times in (b) and 27 in (c). The reused arms (a) and (d) come from an older worker that did not record stop reasons, so their caps and OOMs cannot be audited.
+Scored with `score_position.py` → `position_summary.json`. All 479 pairs were present for each comparison. There were no OOMs and no invalid verdicts in (b) or (c). The 120-token answer cap was hit 26 times in (b) and 27 in (c). The reused arms (a) and (d) come from an older worker that did not record stop reasons, so their caps and OOMs cannot be audited.
 
 | Arm | Accuracy % |
 | --- | ---: |
@@ -72,9 +72,9 @@ Scored with `score_position.py` → `position_summary.json`. All 479 pairs were 
 | --- | --- | ---: | ---: | ---: |
 | **(c) vs (b), primary** | 35 / 33 | +0.4 | 0.90 | 0.90 |
 | (b) vs (a) | 22 / 41 | −4.0 | 0.023 | 0.068 |
-| (c) vs (a) | 21 / 38 | −3.6 | 0.036 | 0.073 |
+| (c) vs (a) | 21 / 38 | −3.5 | 0.036 | 0.073 |
 
-- **H_pos is not supported.** Putting the padding before the evidence block instead of after it made no measurable difference (35 vs 33 discordant questions).
-- **H_len is not supported under the pre-registered rule.** Both padded arms are about 4 pp below top5 in the predicted direction, with raw p < 0.05, but neither survives Holm adjustment (0.068 and 0.073).
+- **H_pos is not supported.** The primary comparison found no statistically significant difference between padding before and after the evidence block (35 vs 33 discordant questions). This is not evidence of equivalence.
+- **H_len is not supported under the pre-registered rule.** Both padded arms scored below top5 in the predicted direction (−4.0 and −3.5 pp, raw p < 0.05), but neither survives Holm adjustment (0.068 and 0.073).
 
-Interleaving the padding chronologically, arm (d), gives 61.8%, close to both block orders. So, descriptively, padding costs about 4 pp in all three layouts, and where the evidence block sits does not matter. This weakens the position explanation for the error-analysis pattern; context length or the padding content itself remains the candidate. That is a descriptive reading, not a confirmed effect.
+Interleaving the padding chronologically, arm (d), gives 61.8% (−4.4 pp vs top5, descriptive). In these three layouts, all padded arms scored 3.5–4.4 pp below top5, and the block order showed no significant effect. This gives no support to a position-only explanation of the error-analysis pattern. Adding padding changes length and content together, so these comparisons cannot separate the two.

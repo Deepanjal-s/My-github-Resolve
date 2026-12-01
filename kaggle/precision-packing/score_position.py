@@ -14,6 +14,12 @@ def sign_p(a, b):
     return 1.0 if n == 0 else min(1.0, 2 * sum(math.comb(n, i) for i in range(min(a, b) + 1)) / 2 ** n)
 
 
+def verdict_word(row):
+    """First word of the judge verdict, without punctuation or markdown ('No.' -> 'no')."""
+    words = str(row.get("verdict", "")).split()
+    return words[0].strip("*\"'.,!:;").lower() if words else ""
+
+
 def arm(directory, adapter, by_adapter_field):
     d = HERE / directory
     answers = {}
@@ -21,15 +27,20 @@ def arm(directory, adapter, by_adapter_field):
         for r in map(json.loads, open(f, encoding="utf-8")):
             if by_adapter_field and r.get("adapter") != adapter:
                 continue
-            answers[(r["qid"], tuple(sorted(r["ids"])))] = r
+            k = (r["qid"], tuple(sorted(r["ids"])))
+            if k in answers and answers[k] != r:
+                raise ValueError(f"{f}: conflicting duplicate answer for {k[0]}")
+            answers[k] = r
     out = {}
     for c in map(json.loads, open(d / "contexts.jsonl", encoding="utf-8")):
         if c["adapter"] != adapter or c["budget"] != 8000:
             continue
         a = answers[(c["qid"], tuple(sorted(c["ids"])))]
-        assert c["qid"] not in out
+        if c["qid"] in out:
+            raise ValueError(f"{directory}: duplicate context for {adapter}, qid {c['qid']}")
         out[c["qid"]] = a
-    assert len(out) == 479, (adapter, len(out))
+    if len(out) != 479:
+        raise ValueError(f"{adapter}: {len(out)} questions, expected 479")
     return out
 
 
@@ -37,7 +48,8 @@ arms = {"a_top5": arm("out-distractor", "top5 recent=0", False),
         "b_pad_after": arm("out-position", "pad-after", True),
         "c_pad_before": arm("out-position", "pad-before", True),
         "d_random": arm("out-distractor", "top5+rand20 recent=0", False)}
-assert all(set(v) == set(arms["a_top5"]) for v in arms.values())
+if not all(set(v) == set(arms["a_top5"]) for v in arms.values()):
+    raise ValueError("arms cover different question sets")
 qs = sorted(arms["a_top5"])
 res = {"accuracy_pct": {}, "audit": {}, "tests": {}}
 for k, v in arms.items():
@@ -45,7 +57,7 @@ for k, v in arms.items():
     res["audit"][k] = {"oom": sum(v[q].get("stop_reason") == "oom" for q in qs),
                        "answer_cap": sum(v[q].get("stop_reason") == "cap" for q in qs),
                        "stop_reason_missing": sum(v[q].get("stop_reason") is None for q in qs),
-                       "invalid_verdict": sum(str(v[q].get("verdict", "")).strip().lower()[:3] not in ("yes", "no") for q in qs)}
+                       "invalid_verdict": sum(verdict_word(v[q]) not in ("yes", "no") for q in qs)}
 # (x, y, predicted direction: x below y)
 plan = [("c_pad_before", "b_pad_after", "primary H_pos"), ("b_pad_after", "a_top5", "H_len"), ("c_pad_before", "a_top5", "H_len")]
 raw = []

@@ -16,13 +16,13 @@
    "oom": 0,
    "answer_cap": 26,
    "stop_reason_missing": 0,
-   "invalid_verdict": 1
+   "invalid_verdict": 0
   },
   "c_pad_before": {
    "oom": 0,
    "answer_cap": 27,
    "stop_reason_missing": 0,
-   "invalid_verdict": 1
+   "invalid_verdict": 0
   },
   "d_random": {
    "oom": 0,
