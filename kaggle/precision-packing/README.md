@@ -1,0 +1,58 @@
+## Position vs length
+
+C62 preregistration, written before reader generation or judging. The error analysis
+found that shorter contexts and earlier evidence co-vary, motivating a comparison
+that moves the evidence block while holding padded content fixed. [Error analysis](error_analysis.md)
+
+| Arm | Context | Answers |
+| --- | --- | --- |
+| (a) top5 | Saved top5 context in chronological order | Reuse |
+| (b) pad-after | Top5 block, then random padding block | Generate |
+| (c) pad-before | Random padding block, then top5 block | Generate |
+| (d) +random | Saved top5 and padding interleaved in chronological order | Reuse |
+
+Use all 479 saved questions. The top5 block is the saved top5 context, including
+reply pairs. Padding is the saved `top5+rand20 recent=0` context minus those top5
+messages. The original builder seeded the random draw with the question ID,
+excluded evidence sessions and top-30 hits from the sampling pool, and targeted
+up to 20 seed messages before reply pairing and 8k packing. Use the exact
+retained IDs from that run, so both padded arms inherit its 8,000-token packing
+cap. Keep both arm records for the three questions with empty retained padding.
+
+Render each nonempty block using the original renderer. Group by session, sort
+sessions by date string with original haystack order as the tiebreaker, and sort
+turns within each session by numeric turn index. Each session keeps its date
+header and role-prefixed turns. Join the two rendered blocks with a blank line,
+without adding a block label. If a session occurs in both blocks, each block
+gets its own header for that session. Arm (d) groups and sorts the entire context
+as a single block.
+
+Use Qwen/Qwen3-4B-Instruct-2507 for both reader and judge with the existing
+prompts, greedy decoding, a 120-token answer cap and a four-token judge cap.
+Keep answer and verdict token counts and stop reasons. Only (b) and (c)
+generate and judge new answers, for 958 reader prompts.
+
+- **H_len** predicts that (b) and (c) both score below (a). These comparisons
+  measure the effect of adding this random padding to top5.
+- **H_pos** predicts that (c) scores below (b).
+
+Use the worker's binary `correct` flag and pair on question ID. Require all 479
+pairs per comparison. Use exact two-sided paired sign tests on discordant
+correctness flags, with ties omitted and p = 1 if all pairs tie. The primary
+comparison is (c) vs (b). The secondary comparisons are (b) vs (a) and (c) vs (a).
+Apply Holm adjustment across all three tests at familywise alpha 0.05. Report
+each arm's accuracy, the paired percentage-point difference, both discordant
+counts, and raw and adjusted p-values. Require a difference in the predicted
+direction and adjusted p ≤ 0.05 to support H_pos, and require both secondary
+comparisons to meet those criteria to support H_len. Report (d) descriptively.
+The saved worker treats OOM as incorrect. Retain those rows and report OOM
+counts by arm where available.
+
+Build locally from this directory using the saved distractor outputs.
+
+```powershell
+& 'C:/Users/deepa/AppData/Local/Programs/Python/Python312/python.exe' build_kernel.py --position 'C:/Projects/My git Resolve/kaggle/precision-packing/out-distractor'
+```
+
+The generated private GPU kernel is `kernel-position`, with ID
+`deepanjalshukla95/lme-precision-position`.

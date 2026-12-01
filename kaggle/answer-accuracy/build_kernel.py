@@ -94,9 +94,14 @@ TOKEN_BUDGET = 12_000
 data = {q["question_id"]: q for q in json.loads(Path("/kaggle/working/lme.json").read_text())}
 rows = [json.loads(l) for l in Path("/kaggle/working/contexts.jsonl").read_text().splitlines()]
 # one item per distinct (question, context) pair
+def context_key(row):
+    if "block_split" in row:
+        return row["qid"], tuple(row["ids"]), row["adapter"]
+    return row["qid"], tuple(sorted(row["ids"])), ""
+
 items = {}
 for r in rows:
-    items.setdefault((r["qid"], tuple(sorted(r["ids"]))), r)
+    items.setdefault(context_key(r), r)
 keys = sorted(items)[WORKER::WORKERS]
 
 READ = ("I will give you several history chats between you and a user. Please answer the question based on "
@@ -139,6 +144,13 @@ def context_text(q, ids):
         lines = [f"{turns[f'{sid}:{t}']['role']}: {turns[f'{sid}:{t}']['content']}" for t in sorted(by_s[sid])]
         parts.append(f"### Session Date: {sdate.get(sid, '?')}\n" + "\n".join(lines))
     return "\n\n".join(parts)
+
+def render_context(q, ids, row):
+    if "block_split" not in row:
+        return context_text(q, ids)
+    split = row["block_split"]
+    blocks = (ids[:split], ids[split:])
+    return "\n\n".join(context_text(q, block) for block in blocks if block)
 
 tok = AutoTokenizer.from_pretrained(MODEL); tok.padding_side = "left"
 model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.float16, device_map="cuda:0").eval()
@@ -203,28 +215,32 @@ done = {}
 if part.exists():
     for l in part.read_text().splitlines():
         r = json.loads(l)
-        done[(r["qid"], tuple(r["ids"]))] = r
+        done[context_key(r)] = r
 print(f"worker {WORKER}: {len(keys)} answers to write, {len(done)} done", flush=True)
 t0 = time.time()
 with part.open("a") as f:
-    for n, (qid, ids) in enumerate(keys):
-        if (qid, ids) in done:
+    for n, key in enumerate(keys):
+        if key in done:
             continue
+        qid, ids, _ = key
         q = data[qid]
+        context = items[key]
         try:
-            prompt = chat(READ.format(ctx=context_text(q, ids), date=q.get("question_date", "?"), q=q["question"]))
+            prompt = chat(READ.format(ctx=render_context(q, ids, context), date=q.get("question_date", "?"), q=q["question"]))
             a, count, reason = long_answer(prompt, args.max_answer_tokens)
         except torch.OutOfMemoryError:
             torch.cuda.empty_cache()
             a, count, reason = "[OOM]", None, "oom"
         row = {"qid": qid, "ids": list(ids), "answer": a, "generated_tokens": count, "stop_reason": reason}
-        done[(qid, ids)] = row
+        if "block_split" in context:
+            row.update(adapter=context["adapter"], block_split=context["block_split"])
+        done[key] = row
         f.write(json.dumps(row) + "\n"); f.flush()
         if n %% 25 == 0:
             print(f"worker {WORKER}: {n}/{len(keys)} ({time.time()-t0:.0f}s)", flush=True)
 answers = [done[k] for k in keys]
 judges = []
-for (qid, ids), row in zip(keys, answers):
+for (qid, _, _), row in zip(keys, answers):
     q = data[qid]
     kind = q["question_type"]
     tmpl = PREF if kind == "single-session-preference" else BASE.replace("{extra}", EXTRA.get(kind, ""))

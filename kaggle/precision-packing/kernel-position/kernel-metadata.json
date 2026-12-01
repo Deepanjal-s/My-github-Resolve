@@ -1,0 +1,13 @@
+{
+ "id": "deepanjalshukla95/lme-precision-position",
+ "title": "lme precision position",
+ "code_file": "precision-position.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}
