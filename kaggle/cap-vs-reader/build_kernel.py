@@ -26,7 +26,7 @@ ASSISTANT_ASK = re.compile(
     r"\byou\b.*\b(said|say|told|tell|mention|recommend|suggest|gave|give|list|provide|explain)", re.I
 )
 DATA_URL = ("https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/"
-            "resolve/main/longmemeval_s_cleaned.json")
+            "resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json")  # pinned 1 Dec 2026; sha256 d6f21ea9...a3442
 
 
 def read_json(path):
