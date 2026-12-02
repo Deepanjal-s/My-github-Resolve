@@ -88,6 +88,9 @@ if any(statuses):
         nbf.v4.new_code_cell(setup),
         nbf.v4.new_code_cell(launch),
     ])
+    # Kaggle's papermill runner needs a kernelspec (pilot v1 failed without it).
+    notebook.metadata.update({"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+                              "language_info": {"name": "python"}})
     nbf.validate(notebook)
     output.mkdir(parents=True, exist_ok=True)
     nbf.write(notebook, output / f"{kid}.ipynb")
