@@ -50,3 +50,17 @@ For planning, LongMemEval's 479 paired questions had the following discordances.
 These are sensitivity calculations, not the power of the ten-history sign-flip test. With 154 questions per history, an illustrative intrahistory correlation of 0.01 in paired differences gives effective N near 609 under an equal-size design-effect approximation. The dependence and transferred effect sizes are unknown, and cut6 was selected on LongMemEval. Use all eligible questions regardless of the pilot.
 
 At the 1,540 ceiling there are 7,700 arm rows before deduplication. Scaling the earlier 4B per-arm timings (top5 0.6–0.9 h, cut6 0.6–1.0 h, fill and each padded arm 0.8–1.2 h per 479 questions) gives about 12–18 T4×2 wall hours before setup and deduplication. Budget roughly 13–20 session hours across three shards including installation, model loads and reranking. This is 26–40 card-hours if accounting per device. Expected direct cost is $0 on Kaggle's free allocation with no paid inference APIs. The available account quota and throughput remain to be measured. Use the private pilot first, then the three predetermined round-robin shards to fit the documented 12-hour session limit. [Kaggle notebook specifications](https://www.kaggle.com/docs/notebooks)
+
+## Results (run 2-3 Dec 2026; private Kaggle T4x2, 3 shards + pilot; aggregate only, raw outputs kept private)
+
+Complete five-arm cohort: 1,527 questions, 10 conversations, 7,517 unique prompts, no OOM, no empty fill contexts. Full output: `locomo_results.json`.
+
+| Contrast | Arm | Baseline | Diff (pp) | Wins/losses | 95% CI (history bootstrap) | Holm p (conversation sign flip) |
+|---|---:|---:|---:|---:|---|---:|
+| cut6 vs fill (primary) | 60.2 | 64.4 | -4.2 | 134/198 | [-7.2, -1.6] | 0.023 |
+| top5 vs fill | 57.6 | 64.4 | -6.8 | 122/226 | [-9.0, -4.8] | 0.008 |
+| top5+near20 vs top5 | 58.3 | 57.6 | +0.7 | 107/96 | [-0.7, +2.3] | 0.94 |
+| top5+rand20 vs top5 | 58.4 | 57.6 | +0.8 | 93/81 | [-0.5, +2.3] | 0.94 |
+
+Verdict: the pre-registered directional hypotheses (cut6 > fill, top5 > fill, padding < top5) are NOT supported. Both caps score significantly BELOW fill, the reverse of the LongMemEval-S result, and padding has no detectable effect.
+Descriptive: fill keeps all evidence sessions for 83.7% of questions vs 66.4% (cut6) and 62.8% (top5); mean history 7,927 vs 527 vs 342 estimated tokens. LoCoMo histories are short enough that fill delivers most of each conversation, so capping mostly removes evidence rather than distractors.

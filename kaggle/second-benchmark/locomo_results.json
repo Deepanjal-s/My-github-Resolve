@@ -1,0 +1,287 @@
+{
+  "families": [
+    [
+      {
+        "arm": "cut6",
+        "baseline": "full",
+        "n": 1527,
+        "clusters": 10,
+        "arm_accuracy": 0.6024885396201702,
+        "baseline_accuracy": 0.6444007858546169,
+        "delta": -0.04191224623444663,
+        "cluster_ci95": [
+          -0.07183499288762446,
+          -0.016359918200409
+        ],
+        "cluster_p": 0.0234375,
+        "question_p_nominal": 0.0005258974955754398,
+        "wins": 134,
+        "losses": 198,
+        "by_conversation": {
+          "conv-26": {
+            "net_correct": -2,
+            "n": 149
+          },
+          "conv-30": {
+            "net_correct": 1,
+            "n": 81
+          },
+          "conv-41": {
+            "net_correct": -11,
+            "n": 152
+          },
+          "conv-42": {
+            "net_correct": 2,
+            "n": 197
+          },
+          "conv-43": {
+            "net_correct": -8,
+            "n": 177
+          },
+          "conv-44": {
+            "net_correct": -20,
+            "n": 123
+          },
+          "conv-47": {
+            "net_correct": -10,
+            "n": 149
+          },
+          "conv-48": {
+            "net_correct": 0,
+            "n": 191
+          },
+          "conv-49": {
+            "net_correct": -8,
+            "n": 153
+          },
+          "conv-50": {
+            "net_correct": -8,
+            "n": 155
+          }
+        },
+        "cluster_p_holm": 0.0234375
+      },
+      {
+        "arm": "top5",
+        "baseline": "full",
+        "n": 1527,
+        "clusters": 10,
+        "arm_accuracy": 0.5762933857236411,
+        "baseline_accuracy": 0.6444007858546169,
+        "delta": -0.06810740013097577,
+        "cluster_ci95": [
+          -0.09012016021361816,
+          -0.04811715481171548
+        ],
+        "cluster_p": 0.00390625,
+        "question_p_nominal": 2.6722672726823347e-08,
+        "wins": 122,
+        "losses": 226,
+        "by_conversation": {
+          "conv-26": {
+            "net_correct": -3,
+            "n": 149
+          },
+          "conv-30": {
+            "net_correct": 0,
+            "n": 81
+          },
+          "conv-41": {
+            "net_correct": -12,
+            "n": 152
+          },
+          "conv-42": {
+            "net_correct": -9,
+            "n": 197
+          },
+          "conv-43": {
+            "net_correct": -15,
+            "n": 177
+          },
+          "conv-44": {
+            "net_correct": -20,
+            "n": 123
+          },
+          "conv-47": {
+            "net_correct": -11,
+            "n": 149
+          },
+          "conv-48": {
+            "net_correct": -12,
+            "n": 191
+          },
+          "conv-49": {
+            "net_correct": -13,
+            "n": 153
+          },
+          "conv-50": {
+            "net_correct": -9,
+            "n": 155
+          }
+        },
+        "cluster_p_holm": 0.0078125
+      }
+    ],
+    [
+      {
+        "arm": "top5+near20",
+        "baseline": "top5",
+        "n": 1527,
+        "clusters": 10,
+        "arm_accuracy": 0.5834970530451866,
+        "baseline_accuracy": 0.5762933857236411,
+        "delta": 0.007203667321545514,
+        "cluster_ci95": [
+          -0.006932409012131715,
+          0.022757697456492636
+        ],
+        "cluster_p": 0.46875,
+        "question_p_nominal": 0.48285744431778305,
+        "wins": 107,
+        "losses": 96,
+        "by_conversation": {
+          "conv-26": {
+            "net_correct": 0,
+            "n": 149
+          },
+          "conv-30": {
+            "net_correct": -1,
+            "n": 81
+          },
+          "conv-41": {
+            "net_correct": 2,
+            "n": 152
+          },
+          "conv-42": {
+            "net_correct": -4,
+            "n": 197
+          },
+          "conv-43": {
+            "net_correct": 9,
+            "n": 177
+          },
+          "conv-44": {
+            "net_correct": 5,
+            "n": 123
+          },
+          "conv-47": {
+            "net_correct": 4,
+            "n": 149
+          },
+          "conv-48": {
+            "net_correct": 0,
+            "n": 191
+          },
+          "conv-49": {
+            "net_correct": -2,
+            "n": 153
+          },
+          "conv-50": {
+            "net_correct": -2,
+            "n": 155
+          }
+        },
+        "cluster_p_holm": 0.9375
+      },
+      {
+        "arm": "top5+rand20",
+        "baseline": "top5",
+        "n": 1527,
+        "clusters": 10,
+        "arm_accuracy": 0.5841519318925998,
+        "baseline_accuracy": 0.5762933857236411,
+        "delta": 0.007858546168958742,
+        "cluster_ci95": [
+          -0.005135730007336757,
+          0.02289156626506024
+        ],
+        "cluster_p": 0.5,
+        "question_p_nominal": 0.4044033069094145,
+        "wins": 93,
+        "losses": 81,
+        "by_conversation": {
+          "conv-26": {
+            "net_correct": -3,
+            "n": 149
+          },
+          "conv-30": {
+            "net_correct": 0,
+            "n": 81
+          },
+          "conv-41": {
+            "net_correct": -1,
+            "n": 152
+          },
+          "conv-42": {
+            "net_correct": 0,
+            "n": 197
+          },
+          "conv-43": {
+            "net_correct": 4,
+            "n": 177
+          },
+          "conv-44": {
+            "net_correct": 0,
+            "n": 123
+          },
+          "conv-47": {
+            "net_correct": 0,
+            "n": 149
+          },
+          "conv-48": {
+            "net_correct": 11,
+            "n": 191
+          },
+          "conv-49": {
+            "net_correct": -1,
+            "n": 153
+          },
+          "conv-50": {
+            "net_correct": 2,
+            "n": 155
+          }
+        },
+        "cluster_p_holm": 0.9375
+      }
+    ]
+  ],
+  "diagnostics": {
+    "cut6": {
+      "mean_messages": 15.139489194499017,
+      "mean_estimated_history_tokens": 527.218729535036,
+      "all_evidence_sessions": 0.6640471512770137,
+      "all_evidence_turns": 0.6339227242960053,
+      "identical_to_baseline": 0.0019646365422396855
+    },
+    "full": {
+      "mean_messages": 273.860510805501,
+      "mean_estimated_history_tokens": 7927.457760314342,
+      "all_evidence_sessions": 0.8369351669941061,
+      "all_evidence_turns": 0.8120497707924034,
+      "identical_to_baseline": 1
+    },
+    "top5": {
+      "mean_messages": 9.400785854616895,
+      "mean_estimated_history_tokens": 341.6627373935822,
+      "all_evidence_sessions": 0.6280288146692862,
+      "all_evidence_turns": 0.6024885396201702,
+      "identical_to_baseline": 0.0032743942370661427
+    },
+    "top5+near20": {
+      "mean_messages": 45.282907662082515,
+      "mean_estimated_history_tokens": 1493.7007203667322,
+      "all_evidence_sessions": 0.6280288146692862,
+      "all_evidence_turns": 0.6024885396201702,
+      "identical_to_baseline": 0.0032743942370661427
+    },
+    "top5+rand20": {
+      "mean_messages": 47.42632612966601,
+      "mean_estimated_history_tokens": 1599.41519318926,
+      "all_evidence_sessions": 0.6280288146692862,
+      "all_evidence_turns": 0.6024885396201702,
+      "identical_to_baseline": 0.0032743942370661427
+    }
+  },
+  "unique_prompts": 7517,
+  "empty_fill_contexts": 0
+}
