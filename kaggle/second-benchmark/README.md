@@ -63,4 +63,42 @@ Complete five-arm cohort: 1,527 questions, 10 conversations, 7,517 unique prompt
 | top5+rand20 vs top5 | 58.4 | 57.6 | +0.8 | 93/81 | [-0.5, +2.3] | 0.94 |
 
 Verdict: the pre-registered directional hypotheses (cut6 > fill, top5 > fill, padding < top5) are NOT supported. Both caps score significantly BELOW fill, the reverse of the LongMemEval-S result, and padding has no detectable effect.
-Descriptive: fill keeps all evidence sessions for 83.7% of questions vs 66.4% (cut6) and 62.8% (top5); mean history 7,927 vs 527 vs 342 estimated tokens. LoCoMo histories are short enough that fill delivers most of each conversation, so capping mostly removes evidence rather than distractors.
+Descriptive: fill keeps all evidence sessions for 83.7% of questions vs 66.4% (cut6) and 62.8% (top5); mean history 7,927 vs 527 vs 342 estimated tokens. Correction 11 Dec (Codex C80): no LoCoMo history fits 8k (median 20,016 estimated tokens per question, IQR 16,508-21,655, i.e. about 2.5x the budget; LongMemEval-S median 122,652, about 15x). Fill delivered more than half of the history for 14.5% of questions. The caps lost annotated evidence that fill kept; whether that loss explains the reversal is not tested.
+
+## Frontier reader on LoCoMo (pre-registered 11 Dec 2026, before any API call)
+
+Question: does the LoCoMo reversal (fill > caps for Qwen3-4B) also hold for a frontier API reader? On LongMemEval-S the
+API readers (Gemini 3.1 Flash-Lite, GPT-5.4-nano) already scored fill highest (differences n.s.).
+Design: the SAVED LoCoMo contexts of the run above (arms full, cut6, top5; no padding arms, to save credit), reader
+Gemini 3.1 Flash-Lite (preview), judge Claude Sonnet 5 (amended 11 Dec before any answer was returned: GPT-5.4-nano
+was shut down on 11 Dec and returned HTTP 410 for every pilot call), the same reader prompt, renderer and judge templates as
+`kaggle/judge-crosscheck/frontier_readers.py` (script: `kaggle/judge-crosscheck/frontier_locomo.py`).
+All 1,527 questions if the Kaggle AI credit allows (resumable across days); if stopped early, the analysed cohort is the
+questions complete in all three arms, in the script's fixed seeded order, decided before looking at accuracy.
+Hypothesis (directional, from the 4B result): fill > cut6 and fill > top5. Tests: exact paired sign test per contrast,
+Holm over the two. Conversation-level sign flip reported as in the main table. Both readers' results will be reported
+whatever the outcome.
+
+## Budget-ratio follow-up: LoCoMo at a 1,000-token budget (pre-registered 11 Dec 2026, before any run)
+
+Motivation: cut6 beat fill on LongMemEval-S (histories ~15x the 8k budget) but lost on LoCoMo (~2.5x). If the ratio of
+history length to budget drives the sign, shrinking the budget on LoCoMo to 1,000 estimated tokens (histories
+11.5-23.8x the budget) should move the contrast toward cut6. Design proposed by Codex C80.
+Frozen: the same 1,527 question IDs, keyword rankings (data/c71/aim_kw.json, input sha as above), MiniLM-L-6 rerank,
+user prior, reply pairing, zero recent-window share, five arms, Qwen3-4B-Instruct-2507 reader and judge, shards and
+code; the ONLY change is the packer budget (BUDGET = 1000 in packing.py via `build_kernel.py build --budget 1000`).
+Pairing with the saved 8k run is by question ID; before joining, check that re-packing at 8k reproduces the saved 8k
+contexts.
+Let D_b = accuracy(cut6) - accuracy(fill) at budget b.
+- Primary (interaction): D_1000 - D_8000 > 0, question-weighted paired difference-of-differences, one-sided
+  conversation-level sign flip over all 1,024 assignments, alpha 0.05.
+- Crossover claim only if also D_1000 > 0 in the one-sided conversation-level sign flip at alpha 0.05.
+- Descriptive: top5 and padding contrasts at 1k, evidence-session coverage, realized tokens, context overlap between
+  arms (at 1k cut6 and fill may often coincide; report the share of identical contexts).
+Every outcome will be reported, including a null.
+
+### Result: frontier reader on LoCoMo (11 Dec 2026; $6.31 Kaggle AI credit)
+Gemini 3.1 Flash-Lite reader, Claude Sonnet 5 judge, all 1,527 questions complete in all three arms, no errors:
+fill 74.7%, cut6 67.2%, top5 63.8%. cut6 vs fill 80/194 (exact paired sign test p = 4e-12), top5 vs fill 78/244
+(p = 5e-21); both survive Holm. The pre-registered hypothesis (fill > both caps) is supported: on LoCoMo the cap
+loses for both the 4B reader and the API reader. Summary: kaggle/judge-crosscheck/locomo_frontier_*.summary.json.

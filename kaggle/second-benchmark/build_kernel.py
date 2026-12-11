@@ -24,11 +24,14 @@ def shared_worker():
     return worker
 
 
-def build(keywords, output, bench_src, pilot=False, shard=None):
+def build(keywords, output, bench_src, pilot=False, shard=None, budget=8000):
     ranks = json.loads(keywords.read_text(encoding="utf-8-sig"))
     if not isinstance(ranks, dict) or not ranks:
         raise ValueError("Expected a nonempty question-to-ranking map")
     files = {name: (HERE / name).read_text(encoding="utf-8") for name in ("locomo.py", "packing.py")}
+    if budget != 8000:  # budget-ratio follow-up: the only change is the packer budget
+        assert files["packing.py"].count("BUDGET = 8000\n") == 1
+        files["packing.py"] = files["packing.py"].replace("BUDGET = 8000\n", f"BUDGET = {int(budget)}\n")
     files["keywords.json"] = json.dumps(ranks)
     package = bench_src / "memory_recall_bench"
     for name in ("__init__", "adapters", "bm25", "datasets", "external", "runner", "types"):
@@ -76,7 +79,7 @@ if any(statuses):
     raise RuntimeError(f'Reader/judge worker exit statuses: {statuses}')
 (work / 'lme.json').unlink()
 """
-    kid = "locomo-fixed-packing" + ("-pilot" if pilot else "")
+    kid = "locomo-fixed-packing" + (f"-b{int(budget)}" if budget != 8000 else "") + ("-pilot" if pilot else "")
     if shard is not None:
         kid += f"-part{shard}"
     notebook = nbf.v4.new_notebook(cells=[
@@ -114,6 +117,7 @@ def main():
     mode = kernel.add_mutually_exclusive_group()
     mode.add_argument("--pilot", action="store_true")
     mode.add_argument("--shard", type=int, choices=(1, 2, 3))
+    kernel.add_argument("--budget", type=int, default=8000)
     args = parser.parse_args()
     if args.command == "export":
         sys.path.insert(0, str(args.bench_src))
@@ -127,7 +131,7 @@ def main():
         print(f"Eligible N={len(conversations)}; by category={dict(Counter(c.meta['category'] for c in conversations))}")
         print(f"By conversation={dict(Counter(c.meta['sample_id'] for c in conversations))}")
     else:
-        build(args.keywords, args.output, args.bench_src, args.pilot, args.shard)
+        build(args.keywords, args.output, args.bench_src, args.pilot, args.shard, args.budget)
 
 
 if __name__ == "__main__":
