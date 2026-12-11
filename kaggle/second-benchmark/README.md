@@ -102,3 +102,24 @@ Gemini 3.1 Flash-Lite reader, Claude Sonnet 5 judge, all 1,527 questions complet
 fill 74.7%, cut6 67.2%, top5 63.8%. cut6 vs fill 80/194 (exact paired sign test p = 4e-12), top5 vs fill 78/244
 (p = 5e-21); both survive Holm. The pre-registered hypothesis (fill > both caps) is supported: on LoCoMo the cap
 loses for both the 4B reader and the API reader. Summary: kaggle/judge-crosscheck/locomo_frontier_*.summary.json.
+
+### Result: budget-ratio follow-up (run 11 Dec 2026; 3 shards, complete 1,527 x 5 cohort, no OOM)
+Reproducibility check passed: every saved 8k context of at most 1,000 tokens was re-packed identically at 1k
+(cut6 1,300/1,300, top5 1,527/1,527, fill 10/10). Fill at 1k delivered a mean of 993 estimated tokens, cut6 491.
+
+| Arm | 8k | 1k |
+|---|---:|---:|
+| fill | 64.4 | 63.3 |
+| cut6 | 60.2 | 60.1 |
+| top5 | 57.6 | 57.7 |
+| top5+near20 | 58.3 | 58.5 |
+| top5+rand20 | 58.4 | 57.6 |
+
+- Primary (D_1000 - D_8000 > 0): +1.0 pp, 95% history-bootstrap CI [-0.4, +2.8], one-sided conversation sign flip
+  p = 0.14. **Not supported.**
+- Crossover (D_1000 > 0): D_1000 = -3.1 pp, CI [-5.1, -1.2]; cut6 still loses to fill at 1k. **Not supported.**
+
+Reading: on LoCoMo, cutting the budget 8x cost fill only 1.2 pp, and the extra ~500 tokens fill adds beyond cut6 at 1k
+still helped. The ratio of history to budget does not explain the LoCoMo reversal by itself; differences between
+the benchmarks (ranking quality, question types, how evidence is spread) remain candidates. The within-benchmark
+test on LongMemEval (kaggle/history-length) is still running. Script: analyze_budget.py; output budget_ratio_results.json.

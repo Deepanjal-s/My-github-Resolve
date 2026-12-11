@@ -1,0 +1,129 @@
+{
+ "n": 1527,
+ "accuracy": {
+  "full@8000": 64.44007858546169,
+  "cut6@8000": 60.24885396201703,
+  "top5@8000": 57.62933857236411,
+  "top5+near20@8000": 58.349705304518665,
+  "top5+rand20@8000": 58.41519318925999,
+  "full@1000": 63.26129666011788,
+  "cut6@1000": 60.117878192534384,
+  "top5@1000": 57.694826457105435,
+  "top5+near20@1000": 58.54616895874263,
+  "top5+rand20@1000": 57.62933857236411
+ },
+ "primary_interaction": {
+  "delta_pp": 1.0478061558611658,
+  "ci95_pp": [
+   -0.4326328800988875,
+   2.8326745718050064
+  ],
+  "p_one_sided": 0.14453125,
+  "by_conversation_net": {
+   "conv-26": 1,
+   "conv-30": 0,
+   "conv-41": 4,
+   "conv-42": -3,
+   "conv-43": -5,
+   "conv-44": 10,
+   "conv-47": 2,
+   "conv-48": 2,
+   "conv-49": 3,
+   "conv-50": 2
+  }
+ },
+ "crossover_D1000": {
+  "delta_pp": -3.143418467583497,
+  "ci95_pp": [
+   -5.089820359281437,
+   -1.2167300380228137
+  ],
+  "p_one_sided": 0.9921875,
+  "by_conversation_net": {
+   "conv-26": -1,
+   "conv-30": 1,
+   "conv-41": -7,
+   "conv-42": -1,
+   "conv-43": -13,
+   "conv-44": -10,
+   "conv-47": -8,
+   "conv-48": 2,
+   "conv-49": -5,
+   "conv-50": -6
+  }
+ },
+ "diagnostics_1000": {
+  "cut6": {
+   "mean_messages": 14.179436804191225,
+   "mean_estimated_history_tokens": 490.64178127046495,
+   "all_evidence_sessions": 0.6588081204977079,
+   "all_evidence_turns": 0.6286836935166994,
+   "identical_to_baseline": 0.0412573673870334
+  },
+  "full": {
+   "mean_messages": 31.982973149967258,
+   "mean_estimated_history_tokens": 993.0451866404715,
+   "all_evidence_sessions": 0.7066142763588736,
+   "all_evidence_turns": 0.6758349705304518,
+   "identical_to_baseline": 1
+  },
+  "top5": {
+   "mean_messages": 9.400785854616895,
+   "mean_estimated_history_tokens": 341.6627373935822,
+   "all_evidence_sessions": 0.6280288146692862,
+   "all_evidence_turns": 0.6024885396201702,
+   "identical_to_baseline": 0.0032743942370661427
+  },
+  "top5+near20": {
+   "mean_messages": 30.60183366077276,
+   "mean_estimated_history_tokens": 975.2619515389653,
+   "all_evidence_sessions": 0.6280288146692862,
+   "all_evidence_turns": 0.6024885396201702,
+   "identical_to_baseline": 0.0032743942370661427
+  },
+  "top5+rand20": {
+   "mean_messages": 29.698100851342502,
+   "mean_estimated_history_tokens": 983.3634577603143,
+   "all_evidence_sessions": 0.6280288146692862,
+   "all_evidence_turns": 0.6024885396201702,
+   "identical_to_baseline": 0.0032743942370661427
+  }
+ },
+ "diagnostics_8000": {
+  "cut6": {
+   "mean_messages": 15.139489194499017,
+   "mean_estimated_history_tokens": 527.218729535036,
+   "all_evidence_sessions": 0.6640471512770137,
+   "all_evidence_turns": 0.6339227242960053,
+   "identical_to_baseline": 0.0019646365422396855
+  },
+  "full": {
+   "mean_messages": 273.860510805501,
+   "mean_estimated_history_tokens": 7927.457760314342,
+   "all_evidence_sessions": 0.8369351669941061,
+   "all_evidence_turns": 0.8120497707924034,
+   "identical_to_baseline": 1
+  },
+  "top5": {
+   "mean_messages": 9.400785854616895,
+   "mean_estimated_history_tokens": 341.6627373935822,
+   "all_evidence_sessions": 0.6280288146692862,
+   "all_evidence_turns": 0.6024885396201702,
+   "identical_to_baseline": 0.0032743942370661427
+  },
+  "top5+near20": {
+   "mean_messages": 45.282907662082515,
+   "mean_estimated_history_tokens": 1493.7007203667322,
+   "all_evidence_sessions": 0.6280288146692862,
+   "all_evidence_turns": 0.6024885396201702,
+   "identical_to_baseline": 0.0032743942370661427
+  },
+  "top5+rand20": {
+   "mean_messages": 47.42632612966601,
+   "mean_estimated_history_tokens": 1599.41519318926,
+   "all_evidence_sessions": 0.6280288146692862,
+   "all_evidence_turns": 0.6024885396201702,
+   "identical_to_baseline": 0.0032743942370661427
+  }
+ }
+}

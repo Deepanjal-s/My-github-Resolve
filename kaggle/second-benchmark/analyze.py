@@ -64,7 +64,7 @@ def contrast(pairs, groups, arm, base):
     }
 
 
-def analyze(directories, expected):
+def analyze(directories, expected, budget=8000, return_pairs=False):
     contexts = [row for directory in directories for row in read_rows(directory / "contexts.jsonl")]
     answers = {}
     answer_paths = [directory / f"answers_{worker}.jsonl" for directory in directories for worker in (0, 1)]
@@ -84,7 +84,7 @@ def analyze(directories, expected):
         qid = row["qid"]
         arm = row["adapter"].removesuffix(" recent=0")
         if (arm not in ARMS or arm in pairs[qid] or key(row) not in answers
-                or row["budget"] != 8000 or len(row["ids"]) != len(set(row["ids"]))
+                or row["budget"] != budget or len(row["ids"]) != len(set(row["ids"]))
                 or groups.setdefault(qid, row["cluster"]) != row["cluster"]):
             raise ValueError(f"Invalid or unjudged context: {qid}, {arm}")
         pairs[qid][arm] = answers[key(row)]
@@ -107,6 +107,8 @@ def analyze(directories, expected):
                                           for row in rows),
         }
 
+    if return_pairs:
+        return pairs, groups, diagnostics
     results = []
     for family in FAMILIES:
         rows = [contrast(pairs, groups, arm, base) for arm, base in family]
@@ -121,7 +123,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directories", type=Path, nargs="+")
     parser.add_argument("--expected", type=int, required=True)
+    parser.add_argument("--budget", type=int, default=8000)
     args = parser.parse_args()
-    print(json.dumps(analyze(args.directories, args.expected), indent=2))
+    print(json.dumps(analyze(args.directories, args.expected, args.budget), indent=2))
 
 
