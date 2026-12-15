@@ -92,3 +92,25 @@ Allow roughly 3.5–5.5 hours including setup and reranking. Use a single privat
 Kaggle kernel with two T4 workers, with all four arms kept together by
 question. The two-kernel threshold is a planned duration above nine hours.
 [Earlier compute estimates](../second-benchmark/README.md#power-and-compute)
+
+## Results (scored 15 Dec 2026; protocol above unchanged)
+
+Kernel `lme-history-length` completed; 479 questions × 4 cells, 0 empty contexts,
+0 reader OOMs, 0 invalid verdicts. Aggregate: [`c82_summary.json`](c82_summary.json).
+
+| Haystack | fill | cut6 | cut6 − fill |
+|---|---|---|---|
+| short (~10.4k tokens mean) | 69.7% | 71.0% | +1.3 pp |
+| long (~122k tokens mean) | 62.0% | 68.3% | +6.3 pp |
+
+- **H1 supported.** Interaction −5.0 pp, exact one-sided sign-flip p = 0.0074,
+  bootstrap 95% CI [−8.8, −1.0] pp. Shortening the haystack shrinks the cut6
+  advantage, consistent with the LoCoMo reversal being driven by history length.
+- **H2 (short fill vs cut6):** no detectable difference, −1.3 pp, 32 vs 38
+  discordant, exact two-sided p = 0.55.
+- **Anchors:** long cells reproduce the earlier precision-packing numbers
+  (fill 62.0 → 62.0, cut6 68.3 → 68.3).
+- Caveat: shortening mostly helps fill (+7.7 pp) rather than hurting cut6
+  (+2.7 pp); recall_all on short fill is 94.8% vs 79.5% for cut6, so cut6 still
+  drops evidence that fill keeps. 65 questions' evidence alone exceeds the short
+  target, so their short haystack is evidence-only.
