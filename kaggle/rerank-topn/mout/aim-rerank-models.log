@@ -1,0 +1,27 @@
+[{"stream_name":"stderr","time":8.589289935,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.589331376,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.589337798,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.589341965,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.217301421,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.217333018,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.217338993,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.217343211,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":54.62214198,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":54.622169511,"data":"\n"}
+,{"stream_name":"stderr","time":54.622174395,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":135.301386178,"data":"cross-encoder/ms-marco-MiniLM-L-6-v2 {'pairs': 14180, 'gpu_seconds': 76.1, 'params_m': 23}\n"}
+,{"stream_name":"stdout","time":295.410966745,"data":"cross-encoder/ms-marco-MiniLM-L-12-v2 {'pairs': 14180, 'gpu_seconds': 151.8, 'params_m': 33}\n"}
+,{"stream_name":"stdout","time":430.124894017,"data":"mixedbread-ai/mxbai-rerank-xsmall-v1 {'pairs': 14180, 'gpu_seconds': 129.9, 'params_m': 71}\n"}
+,{"stream_name":"stdout","time":697.35917531,"data":"mixedbread-ai/mxbai-rerank-base-v1 {'pairs': 14180, 'gpu_seconds': 261.2, 'params_m': 184}\n"}
+,{"stream_name":"stdout","time":1113.284092529,"data":"BAAI/bge-reranker-base {'pairs': 14180, 'gpu_seconds': 402.7, 'params_m': 278}\n"}
+,{"stream_name":"stdout","time":1411.113821982,"data":"BAAI/bge-reranker-v2-m3 {'pairs': 14180, 'gpu_seconds': 279.2, 'params_m': 568}\n"}
+,{"stream_name":"stdout","time":1411.523668606,"data":"done\n"}
+,{"stream_name":"stderr","time":1417.565682509,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1417.565716029,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1417.718173496,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1417.718200011,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1418.492072567,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1418.635353459,"data":"[NbConvertApp] Writing 938752 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1421.220780069,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1421.78808825,"data":"[NbConvertApp] Writing 1096742 bytes to __results__.html\n"}
+]

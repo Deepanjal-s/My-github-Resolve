@@ -1,0 +1,32 @@
+[{"stream_name":"stderr","time":6.869268448,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.869340654,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.8693477099999996,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.869352031,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.444013065,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.444049601,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.44405468,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.444058345,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.763074068,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":13.965854445,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":14.168539865,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":15.787520404,"data":"  Building wheel for memory-recall-bench (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stderr","time":60.416405952,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":60.416435553,"data":"\n"}
+,{"stream_name":"stderr","time":60.416440631,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":515.421649112,"data":"embedded in 450s\n"}
+,{"stream_name":"stdout","time":729.490338557,"data":"ran in 214s\n"}
+,{"stream_name":"stdout","time":729.490373858,"data":"                                recalled  recalled_all\n"}
+,{"stream_name":"stdout","time":729.49038142,"data":"adapter                 budget                        \n"}
+,{"stream_name":"stdout","time":729.490387439,"data":"hybrid+exp prefix f=0.5 4000       0.879         0.622\n"}
+,{"stream_name":"stdout","time":729.490409068,"data":"                        16000      0.981         0.916\n"}
+,{"stream_name":"stdout","time":729.490414293,"data":"recent+hybrid           4000       0.873         0.630\n"}
+,{"stream_name":"stdout","time":729.49042034,"data":"                        16000      0.975         0.898\n"}
+,{"stream_name":"stderr","time":735.440777445,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":735.440805359,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":735.575660539,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":735.575684181,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":736.324711264,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":736.416817869,"data":"[NbConvertApp] Writing 262767 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":738.917290128,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":739.436862757,"data":"[NbConvertApp] Writing 523112 bytes to __results__.html\n"}
+]

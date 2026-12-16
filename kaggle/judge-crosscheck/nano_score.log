@@ -1,0 +1,10 @@
+reader openai/gpt-5.4-nano-2026-03-17, judge anthropic/claude-sonnet-5@default: 479 questions complete in all arms
+  top5          66.6%
+  cut6          67.4%
+  full          68.5%
+  top5+near20   68.1%
+  top5+rand20   62.4%
+  cut6 vs full: 35/40, p=0.6445
+  top5 vs full: 31/40, p=0.3425
+  top5+near20 vs top5: 36/29, p=0.4570
+  top5+rand20 vs top5: 21/41, p=0.0151

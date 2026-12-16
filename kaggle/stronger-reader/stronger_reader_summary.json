@@ -1,0 +1,76 @@
+{
+ "8B|4000": {
+  "acc": 54.1,
+  "acc_if_all_evidence": 72.8,
+  "by_kind": {
+   "knowledge-update": 73.6,
+   "multi-session": 24.8,
+   "single-session-assistant": 96.4,
+   "single-session-preference": 66.7,
+   "single-session-user": 84.4,
+   "temporal-reasoning": 35.6
+  }
+ },
+ "8B|16000": {
+  "acc": 42.6,
+  "acc_if_all_evidence": 44.7,
+  "by_kind": {
+   "knowledge-update": 12.5,
+   "multi-session": 20.8,
+   "single-session-assistant": 44.6,
+   "single-session-preference": 86.7,
+   "single-session-user": 14.1,
+   "temporal-reasoning": 82.6
+  }
+ },
+ "4B|4000": {
+  "acc": 59.1,
+  "acc_if_all_evidence": 79.1,
+  "by_kind": {
+   "knowledge-update": 72.2,
+   "multi-session": 36.0,
+   "single-session-assistant": 94.6,
+   "single-session-preference": 73.3,
+   "single-session-user": 89.1,
+   "temporal-reasoning": 40.9
+  }
+ },
+ "4B|16000": {
+  "acc": 58.9,
+  "acc_if_all_evidence": 63.5,
+  "by_kind": {
+   "knowledge-update": 79.2,
+   "multi-session": 38.4,
+   "single-session-assistant": 91.1,
+   "single-session-preference": 60.0,
+   "single-session-user": 85.9,
+   "temporal-reasoning": 40.2
+  }
+ },
+ "8B|both-all-ev": {
+  "n": 302,
+  "acc4k": 72.8,
+  "acc16k": 43.4,
+  "fixed": 48,
+  "broken": 137,
+  "p": 0.0
+ },
+ "4B|both-all-ev": {
+  "n": 302,
+  "acc4k": 79.1,
+  "acc16k": 70.9,
+  "fixed": 18,
+  "broken": 43,
+  "p": 0.002
+ },
+ "8B vs 4B|4000": {
+  "fixed": 31,
+  "broken": 55,
+  "p": 0.013
+ },
+ "8B vs 4B|16000": {
+  "fixed": 89,
+  "broken": 167,
+  "p": 0.0
+ }
+}

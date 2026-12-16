@@ -1,0 +1,55 @@
+[{"stream_name":"stderr","time":13.360920287999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.36098106,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.360987187,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.360991453,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":14.074862142,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":14.074881073,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":14.074884102,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":14.074886668,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":69.777530924,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":69.777560472,"data":"\n"}
+,{"stream_name":"stderr","time":69.777566434,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":72.527420942,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":72.527473239,"data":"\n"}
+,{"stream_name":"stderr","time":72.527480147,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":127.175220808,"data":"16 7s\n"}
+,{"stream_name":"stdout","time":130.239797132,"data":"32 10s\n"}
+,{"stream_name":"stdout","time":133.591226606,"data":"48 13s\n"}
+,{"stream_name":"stdout","time":136.726228445,"data":"64 16s\n"}
+,{"stream_name":"stdout","time":139.515959943,"data":"80 19s\n"}
+,{"stream_name":"stdout","time":144.133911375,"data":"96 23s\n"}
+,{"stream_name":"stdout","time":148.025938865,"data":"112 27s\n"}
+,{"stream_name":"stdout","time":151.383130111,"data":"128 31s\n"}
+,{"stream_name":"stdout","time":154.842451018,"data":"144 34s\n"}
+,{"stream_name":"stdout","time":157.632238324,"data":"160 37s\n"}
+,{"stream_name":"stdout","time":161.555316509,"data":"176 41s\n"}
+,{"stream_name":"stdout","time":165.579977115,"data":"192 45s\n"}
+,{"stream_name":"stdout","time":168.798444608,"data":"208 48s\n"}
+,{"stream_name":"stdout","time":171.679986838,"data":"224 51s\n"}
+,{"stream_name":"stdout","time":175.344430681,"data":"240 55s\n"}
+,{"stream_name":"stdout","time":180.190177991,"data":"256 60s\n"}
+,{"stream_name":"stdout","time":184.970738088,"data":"272 64s\n"}
+,{"stream_name":"stdout","time":188.118406948,"data":"288 67s\n"}
+,{"stream_name":"stdout","time":191.549077975,"data":"304 71s\n"}
+,{"stream_name":"stdout","time":195.425938925,"data":"320 75s\n"}
+,{"stream_name":"stdout","time":199.18041508,"data":"336 79s\n"}
+,{"stream_name":"stdout","time":202.572494996,"data":"352 82s\n"}
+,{"stream_name":"stdout","time":206.093147239,"data":"368 85s\n"}
+,{"stream_name":"stdout","time":210.31119785,"data":"384 90s\n"}
+,{"stream_name":"stdout","time":214.688945837,"data":"400 94s\n"}
+,{"stream_name":"stdout","time":218.928066417,"data":"416 98s\n"}
+,{"stream_name":"stdout","time":222.380374554,"data":"432 102s\n"}
+,{"stream_name":"stdout","time":227.083050964,"data":"448 106s\n"}
+,{"stream_name":"stdout","time":232.066446107,"data":"464 111s\n"}
+,{"stream_name":"stdout","time":237.285833816,"data":"480 117s\n"}
+,{"stream_name":"stdout","time":241.913214599,"data":"496 121s\n"}
+,{"stream_name":"stdout","time":244.856312134,"data":"500 124s\n"}
+,{"stream_name":"stderr","time":251.043676136,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":251.043701923,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":251.235775492,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":251.235801205,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":252.071029518,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":252.161818753,"data":"[NbConvertApp] Writing 145140 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":254.746567026,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":255.287543787,"data":"[NbConvertApp] Writing 397444 bytes to __results__.html\n"}
+]

@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":9.816046245,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.816121357,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.816128278,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.816132102,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.654877954,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.654943897,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.654951192,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.654955411,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.865039897,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":19.068325333,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":19.323714702,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":22.122590493,"data":"  Building wheel for memory-recall-bench (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":27.570445146,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":27.570487312,"data":"grpcio-tools 1.85.1 requires protobuf\u003c8.0.0,\u003e=7.35.1, but you have protobuf 6.33.6 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":34.882865251,"data":"\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":34.882906388,"data":"\u001b[38;5;1m✘ No compatible package found for '-q' (spaCy v3.8.16)\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":34.882912282,"data":"\r\n"}
+,{"stream_name":"stdout","time":47.19822113,"data":"160 conversations in this shard\n"}
+,{"stream_name":"stderr","time":50.127562061,"data":"/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n"}
+,{"stream_name":"stderr","time":50.127609092,"data":"  return datetime.utcnow().replace(tzinfo=utc)\n"}
+,{"stream_name":"stderr","time":50.127616312,"data":"\n"}
+,{"stream_name":"stderr","time":50.127621342,"data":"/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n"}
+,{"stream_name":"stderr","time":50.127627768,"data":"  return datetime.utcnow().replace(tzinfo=utc)\n"}
+,{"stream_name":"stderr","time":50.227701002,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.22773293,"data":"\n"}
+,{"stream_name":"stderr","time":50.227739597,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":58.581162189,"data":"/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n"}
+,{"stream_name":"stderr","time":58.581200482,"data":"  return datetime.utcnow().replace(tzinfo=utc)\n"}
+,{"stream_name":"stderr","time":58.581204391,"data":"\n"}
+,{"stream_name":"stderr","time":58.581207389,"data":"/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n"}
+,{"stream_name":"stderr","time":58.581210673,"data":"  return datetime.utcnow().replace(tzinfo=utc)\n"}
+,{"stream_name":"stderr","time":148.155687223,"data":"/usr/local/lib/python3.13/dist-packages/mem0/vector_stores/qdrant.py:177: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.\n"}
+,{"stream_name":"stderr","time":148.155738814,"data":"  self.client.create_payload_index(\n"}
+,{"stream_name":"stderr","time":148.155745401,"data":"\n"}
+,{"stream_name":"stderr","time":148.155750446,"data":"/usr/local/lib/python3.13/dist-packages/mem0/vector_stores/qdrant.py:177: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.\n"}
+,{"stream_name":"stderr","time":148.155756073,"data":"  self.client.create_payload_index(\n"}
+,{"stream_name":"stdout","time":940.705323694,"data":"10 done (891s)\n"}
+,{"stream_name":"stdout","time":1777.343252654,"data":"20 done (1728s)\n"}
+,{"stream_name":"stdout","time":2554.613182654,"data":"30 done (2505s)\n"}
+,{"stream_name":"stdout","time":3353.092130229,"data":"40 done (3304s)\n"}
+,{"stream_name":"stdout","time":4137.74367854,"data":"50 done (4088s)\n"}
+,{"stream_name":"stdout","time":4938.429124863,"data":"60 done (4889s)\n"}
+,{"stream_name":"stdout","time":5727.922495576,"data":"70 done (5678s)\n"}
+,{"stream_name":"stdout","time":6520.651424757,"data":"80 done (6471s)\n"}
+,{"stream_name":"stdout","time":7326.626341159,"data":"90 done (7277s)\n"}
+,{"stream_name":"stdout","time":8116.28524481,"data":"100 done (8067s)\n"}
+,{"stream_name":"stdout","time":8915.928686198,"data":"110 done (8866s)\n"}
+,{"stream_name":"stdout","time":9735.084926696,"data":"120 done (9686s)\n"}
+,{"stream_name":"stdout","time":10540.426211874,"data":"130 done (10491s)\n"}
+,{"stream_name":"stdout","time":11356.747546282,"data":"140 done (11307s)\n"}
+,{"stream_name":"stdout","time":12148.679040407,"data":"150 done (12099s)\n"}
+,{"stream_name":"stdout","time":12946.029980989,"data":"160 done (12896s)\n"}
+,{"stream_name":"stdout","time":12946.071141636,"data":"finished 160\n"}
+,{"stream_name":"stderr","time":12952.253946277,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12952.253992328,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12952.4893719,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12952.489421633,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12953.452479457,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12953.55904526,"data":"[NbConvertApp] Writing 76939 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12956.812436624,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12957.483349146,"data":"[NbConvertApp] Writing 339966 bytes to __results__.html\n"}
+]

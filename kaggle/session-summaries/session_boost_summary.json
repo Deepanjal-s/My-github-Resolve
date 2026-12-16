@@ -1,0 +1,242 @@
+{
+ "recalled|recent+bm25|4000|all": [
+  62.7,
+  50.8,
+  74.6
+ ],
+ "recalled|recent+bm25|16000|all": [
+  88.1,
+  79.7,
+  96.6
+ ],
+ "recalled|recent+bm25+sessions w0.5|4000|all": [
+  57.6,
+  44.1,
+  69.5
+ ],
+ "recalled|recent+bm25+sessions w0.5|16000|all": [
+  84.7,
+  74.6,
+  93.2
+ ],
+ "recalled|recent+bm25+sessions w1|4000|all": [
+  57.6,
+  45.8,
+  71.2
+ ],
+ "recalled|recent+bm25+sessions w1|16000|all": [
+  81.4,
+  71.2,
+  89.8
+ ],
+ "recalled|recent+bm25+sessions w2|4000|all": [
+  59.3,
+  47.5,
+  71.2
+ ],
+ "recalled|recent+bm25+sessions w2|16000|all": [
+  79.7,
+  69.5,
+  89.8
+ ],
+ "recalled|recent+bm25|4000|multi-session": [
+  80.0,
+  63.3,
+  93.3
+ ],
+ "recalled|recent+bm25|16000|multi-session": [
+  100.0,
+  100.0,
+  100.0
+ ],
+ "recalled|recent+bm25+sessions w0.5|4000|multi-session": [
+  80.0,
+  66.7,
+  93.3
+ ],
+ "recalled|recent+bm25+sessions w0.5|16000|multi-session": [
+  100.0,
+  100.0,
+  100.0
+ ],
+ "recalled|recent+bm25+sessions w1|4000|multi-session": [
+  80.0,
+  66.7,
+  93.3
+ ],
+ "recalled|recent+bm25+sessions w1|16000|multi-session": [
+  93.3,
+  83.3,
+  100.0
+ ],
+ "recalled|recent+bm25+sessions w2|4000|multi-session": [
+  80.0,
+  66.7,
+  93.3
+ ],
+ "recalled|recent+bm25+sessions w2|16000|multi-session": [
+  93.3,
+  83.3,
+  100.0
+ ],
+ "recalled|recent+bm25|4000|single-session-preference": [
+  44.8,
+  27.6,
+  62.1
+ ],
+ "recalled|recent+bm25|16000|single-session-preference": [
+  75.9,
+  58.6,
+  89.7
+ ],
+ "recalled|recent+bm25+sessions w0.5|4000|single-session-preference": [
+  34.5,
+  17.2,
+  51.7
+ ],
+ "recalled|recent+bm25+sessions w0.5|16000|single-session-preference": [
+  69.0,
+  51.7,
+  86.2
+ ],
+ "recalled|recent+bm25+sessions w1|4000|single-session-preference": [
+  34.5,
+  17.2,
+  51.7
+ ],
+ "recalled|recent+bm25+sessions w1|16000|single-session-preference": [
+  69.0,
+  51.7,
+  86.2
+ ],
+ "recalled|recent+bm25+sessions w2|4000|single-session-preference": [
+  37.9,
+  20.7,
+  58.6
+ ],
+ "recalled|recent+bm25+sessions w2|16000|single-session-preference": [
+  65.5,
+  48.3,
+  82.8
+ ],
+ "recalled_all|recent+bm25|4000|all": [
+  37.3,
+  25.4,
+  49.2
+ ],
+ "recalled_all|recent+bm25|16000|all": [
+  69.5,
+  57.6,
+  79.7
+ ],
+ "recalled_all|recent+bm25+sessions w0.5|4000|all": [
+  28.8,
+  16.9,
+  40.7
+ ],
+ "recalled_all|recent+bm25+sessions w0.5|16000|all": [
+  64.4,
+  52.5,
+  76.3
+ ],
+ "recalled_all|recent+bm25+sessions w1|4000|all": [
+  30.5,
+  18.6,
+  42.4
+ ],
+ "recalled_all|recent+bm25+sessions w1|16000|all": [
+  64.4,
+  52.5,
+  76.3
+ ],
+ "recalled_all|recent+bm25+sessions w2|4000|all": [
+  30.5,
+  18.6,
+  42.4
+ ],
+ "recalled_all|recent+bm25+sessions w2|16000|all": [
+  61.0,
+  47.5,
+  72.9
+ ],
+ "recalled_all|recent+bm25|4000|multi-session": [
+  30.0,
+  13.3,
+  46.7
+ ],
+ "recalled_all|recent+bm25|16000|multi-session": [
+  63.3,
+  46.7,
+  80.0
+ ],
+ "recalled_all|recent+bm25+sessions w0.5|4000|multi-session": [
+  23.3,
+  10.0,
+  40.0
+ ],
+ "recalled_all|recent+bm25+sessions w0.5|16000|multi-session": [
+  60.0,
+  43.3,
+  76.7
+ ],
+ "recalled_all|recent+bm25+sessions w1|4000|multi-session": [
+  26.7,
+  13.3,
+  43.3
+ ],
+ "recalled_all|recent+bm25+sessions w1|16000|multi-session": [
+  60.0,
+  43.3,
+  76.7
+ ],
+ "recalled_all|recent+bm25+sessions w2|4000|multi-session": [
+  23.3,
+  10.0,
+  40.0
+ ],
+ "recalled_all|recent+bm25+sessions w2|16000|multi-session": [
+  56.7,
+  40.0,
+  73.3
+ ],
+ "recalled_all|recent+bm25|4000|single-session-preference": [
+  44.8,
+  27.6,
+  62.1
+ ],
+ "recalled_all|recent+bm25|16000|single-session-preference": [
+  75.9,
+  58.6,
+  89.7
+ ],
+ "recalled_all|recent+bm25+sessions w0.5|4000|single-session-preference": [
+  34.5,
+  17.2,
+  51.7
+ ],
+ "recalled_all|recent+bm25+sessions w0.5|16000|single-session-preference": [
+  69.0,
+  51.7,
+  86.2
+ ],
+ "recalled_all|recent+bm25+sessions w1|4000|single-session-preference": [
+  34.5,
+  17.2,
+  51.7
+ ],
+ "recalled_all|recent+bm25+sessions w1|16000|single-session-preference": [
+  69.0,
+  51.7,
+  86.2
+ ],
+ "recalled_all|recent+bm25+sessions w2|4000|single-session-preference": [
+  37.9,
+  20.7,
+  58.6
+ ],
+ "recalled_all|recent+bm25+sessions w2|16000|single-session-preference": [
+  65.5,
+  48.3,
+  82.8
+ ]
+}

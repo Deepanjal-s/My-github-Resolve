@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Get-CimInstance *)",
+      "Bash(kaggle kernels status *)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "Bash(npm view *)",
+      "Bash(git check-ignore *)",
+      "mcp__claude_ai_Slack__slack_read_file",
+      "mcp__claude-in-chrome__find",
+      "mcp__claude_ai_Slack__slack_read_channel",
+      "Bash(where *)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "PowerShell(Get-Location)",
+      "Bash(npm ls *)",
+      "Bash(gh run watch *)",
+      "mcp__claude_ai_Slack__slack_search_public_and_private",
+      "mcp__Claude_Browser__get_page_text",
+      "mcp__claude-in-chrome__get_page_text",
+      "Bash(kaggle kernels list *)"
+    ]
+  }
+}

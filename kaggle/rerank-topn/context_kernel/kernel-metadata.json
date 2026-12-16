@@ -1,0 +1,13 @@
+{
+ "id": "deepanjalshukla95/aim-rerank-context",
+ "title": "aim rerank context",
+ "code_file": "rerank-context.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}
